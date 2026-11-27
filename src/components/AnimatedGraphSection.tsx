@@ -18,11 +18,11 @@ import {
 
 export default function AnimatedGraphSection() {
   const servicePills = [
+    { name: "Wholesale Account Management", slug: "amazon-wholesale-fba", icon: Store },
+    { name: "Brand Approvals", slug: "brand-approvals", icon: Target },
     { name: "Amazon Account Creation", slug: "amazon-account-creation", icon: Zap },
-    { name: "Amazon PPC Advertising", slug: "amazon-ppc-advertising", icon: Target },
-    { name: "Product Hunting & Sourcing", slug: "product-hunting", icon: Search },
-    { name: "Store Creation & Brand Registry", slug: "store-creation", icon: Store },
-    { name: "A+ Content & EBC Design", slug: "a-content-ebc", icon: Palette },
+    { name: "US LLC Formation", slug: "llc-formation", icon: TrendingUp },
+    { name: "Trademark & Brand Registry", slug: "trademark-brand-registry", icon: Palette },
     { name: "Global Bank & Stripe Setup", slug: "stripe-setup", icon: Landmark },
   ];
 
@@ -54,7 +54,7 @@ export default function AnimatedGraphSection() {
                 <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
               </span>
             </motion.span>
-            {"is a dedicated Amazon FBA management and store growth partner built to launch, manage, and scale your brand.".split(" ").map((word, i) => (
+            {"is a dedicated Amazon Wholesale FBA management partner built to launch, manage, and grow your USA wholesale store.".split(" ").map((word, i) => (
               <motion.span
                 key={`p1-${i}`}
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35 } } }}
@@ -63,7 +63,7 @@ export default function AnimatedGraphSection() {
                 {word}
               </motion.span>
             ))}
-            {"From daily inventory replenishment and focused PPC ad campaigns to verified international bank account setup, we handle the technical heavy lifting so your store runs consistently.".split(" ").map((word, i) => (
+            {"From direct brand approvals, genuine stock buying, and FBA prep shipments to US LLC and bank account setup, we handle all the daily work so your wholesale business earns steady profit.".split(" ").map((word, i) => (
               <motion.span
                 key={`p2-${i}`}
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35 } } }}
@@ -119,7 +119,7 @@ export default function AnimatedGraphSection() {
                   variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
                   className="text-xs font-semibold uppercase tracking-wider text-[#ff6b35] bg-[#ff6b35]/10 px-2 py-0.5 rounded-full border border-[#ff6b35]/20"
                 >
-                  USA Stores
+                  USA Wholesale
                 </motion.span>
               </motion.div>
               <motion.p
@@ -129,7 +129,7 @@ export default function AnimatedGraphSection() {
                 variants={{ visible: { transition: { staggerChildren: 0.02 } } }}
                 className="text-white/70 text-xs sm:text-sm leading-relaxed font-normal flex flex-wrap gap-x-1"
               >
-                {"Active stores launched, managed, and optimized across the USA Amazon marketplace with dedicated account managers.".split(" ").map((w, i) => (
+                {"Active wholesale stores launched, managed, and grown across the USA Amazon marketplace with dedicated account managers.".split(" ").map((w, i) => (
                   <motion.span
                     key={i}
                     variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
@@ -319,8 +319,8 @@ export default function AnimatedGraphSection() {
                 className="space-y-2.5"
               >
                 {[
-                  "Daily Inventory & Shipment Sync",
-                  "Active PPC Bid & Keyword Control",
+                  "Direct Brand Approvals & Sourcing",
+                  "Daily Inventory & FBA Shipments",
                   "Weekly Sales & Profit Reporting",
                 ].map((text, idx) => (
                   <motion.div

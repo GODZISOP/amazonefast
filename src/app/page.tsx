@@ -161,7 +161,7 @@ export default function Home() {
               transition={{ duration: 6, ease: "linear", repeat: Infinity }}
               className="flex flex-wrap justify-center gap-x-3 gap-y-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-[#ff6b35] to-white bg-[length:200%_auto]"
             >
-              {["Scale", "Your", "Amazon", "Brand"].map((word, i) => (
+              {["Scale", "Your", "Amazon", "Wholesale"].map((word, i) => (
                 <motion.span key={i} variants={{ hidden: { opacity: 0, y: 15, scale: 0.95 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: "easeOut" } } }}>
                   {word}
                 </motion.span>
@@ -184,7 +184,7 @@ export default function Home() {
             transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
             className="text-white/80 text-base md:text-lg max-w-2xl mb-10 leading-relaxed font-medium"
           >
-            Build and manage international sales with optimized listings, automated PPC campaigns, and seamless FBA logistics from a single platform.
+            Launch and grow a profitable USA Amazon Wholesale store from anywhere. We handle US LLC setup, direct brand approvals, genuine stock buying, FBA prep, and daily account management.
           </motion.p>
 
           <motion.div
@@ -192,12 +192,12 @@ export default function Home() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
           >
-            <Link href="/about" className="bg-white text-black px-8 py-4 rounded-full font-bold text-[15px] hover:bg-gray-100 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.4)] inline-block">
-              Start Scaling Today
+            <Link href="/services/amazon-wholesale-fba" className="bg-white text-black px-8 py-4 rounded-full font-bold text-[15px] hover:bg-gray-100 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.4)] inline-block">
+              Start Wholesale Today
             </Link>
           </motion.div>
 
-          {/* Floating Glassmorphism Elements (Amazon Focus) */}
+          {/* Floating Glassmorphism Elements (Amazon Wholesale Focus) */}
 
           {/* Left Feature Card */}
           <motion.div
@@ -206,9 +206,9 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
             whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} className="hidden lg:block absolute left-[-2%] xl:left-[-8%] 2xl:left-[-14%] top-[65%] w-[280px] xl:w-[320px] bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl text-left shadow-2xl transition-all duration-700"
           >
-            <h4 className="text-white font-bold mb-2">Automated PPC Optimization</h4>
+            <h4 className="text-white font-bold mb-2">Direct Brand Approvals</h4>
             <p className="text-white/70 text-sm leading-relaxed">
-              Discover highly profitable keywords through intelligent matching based on search volume and competition worldwide today.
+              We secure official brand approvals and real distributor invoices so you can sell high-demand USA products safely on Amazon.
             </p>
           </motion.div>
 
@@ -219,9 +219,9 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.5, ease: "easeOut" }}
             whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} className="hidden lg:block absolute right-[-2%] xl:right-[-8%] 2xl:right-[-14%] top-[70%] w-[280px] xl:w-[320px] bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl text-left shadow-2xl transition-all duration-700"
           >
-            <h4 className="text-white font-bold mb-2">Global Market Access</h4>
+            <h4 className="text-white font-bold mb-2">Complete Wholesale FBA</h4>
             <p className="text-white/70 text-sm leading-relaxed">
-              Connect with millions of buyers worldwide while expanding your product offerings across multiple Amazon marketplaces.
+              From buying profitable stock and prep center shipments to daily orders and sales tracking, our team runs your store end-to-end.
             </p>
           </motion.div>
 
@@ -345,7 +345,7 @@ export default function Home() {
                 variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
                 className="text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem] font-bold leading-[1.08] tracking-[-0.03em] flex flex-wrap gap-x-3 gap-y-2 text-white"
               >
-                {"Automate & Scale Your Global Amazon Brand".split(" ").map((word, i) => (
+                {"Automate & Scale Your Amazon Wholesale".split(" ").map((word, i) => (
                   <motion.span
                     key={i}
                     variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
@@ -365,7 +365,7 @@ export default function Home() {
                 variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } } }}
                 className="text-lg sm:text-2xl lg:text-[1.45rem] leading-relaxed font-medium flex flex-wrap gap-x-2 gap-y-1 text-white/90"
               >
-                {"Redefines what Amazon scaling can be—transforming passive sales into exponential, automated growth.".split(" ").map((word, i) => (
+                {"We turn USA Amazon Wholesale into a smooth, hands-free business—from direct brand approvals and stock orders to steady monthly profits.".split(" ").map((word, i) => (
                   <motion.span
                     key={i}
                     variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
@@ -388,19 +388,19 @@ export default function Home() {
           >
             <div className="flex flex-col gap-1 bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff6b35]">Core Focus</span>
-              <span className="text-xs font-semibold text-white/90">E-Commerce & Amazon Growth</span>
+              <span className="text-xs font-semibold text-white/90">USA Amazon Wholesale FBA</span>
             </div>
 
             <div className="flex flex-col gap-1 text-right bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff6b35]">Active Services</span>
               <div className="flex gap-3 text-xs font-semibold text-white/80">
-                <span>Account Setup</span>
+                <span>Wholesale FBA</span>
                 <span>•</span>
-                <span>PPC Ads</span>
-                <span>•</span>
-                <span>Wholesale & PL</span>
+                <span>Brand Approvals</span>
                 <span>•</span>
                 <span>US LLC & Banking</span>
+                <span>•</span>
+                <span>Private Label</span>
               </div>
             </div>
           </motion.div>
@@ -447,7 +447,7 @@ export default function Home() {
               </h2>
 
               <p className="text-lg md:text-xl max-w-2xl leading-relaxed flex flex-wrap">
-                {"Partner with AmazonFast for end-to-end store automation, performance PPC management, and turnkey US legal corporate formation tailored for global entrepreneurs.".split(" ").map((word, i) => (
+                {"Partner with AmazonFast for complete USA Amazon Wholesale management, direct brand approvals, and turnkey US LLC & banking setup for global sellers.".split(" ").map((word, i) => (
                   <motion.span
                     key={`p-${i}`}
                     variants={{

@@ -18,7 +18,9 @@ import {
   Check,
   ArrowRight,
   Award,
-  Boxes
+  Boxes,
+  Wallet,
+  CreditCard
 } from "lucide-react";
 
 export interface ServiceItem {
@@ -110,6 +112,72 @@ export const servicesData: ServiceItem[] = [
     description: "Official USPTO trademark filing. Get your serial number in 2 to 3 days to unlock Amazon Brand Registry, A+ Content, video ads, and protect against copycats.",
     icon: Award,
     highlights: ["Logo & Wordmark Protection", "Serial number in 2 to 3 days", "Instant Amazon Brand Registry access"]
+  },
+  {
+    name: "Payoneer Setup",
+    slug: "payoneer-wallet",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Digital Wallet",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Set up a verified Payoneer account to receive international Amazon payouts safely with low conversion fees.",
+    icon: Wallet,
+    highlights: ["Fast account approval", "Multi-currency receiving accounts", "Direct Amazon payout integration"]
+  },
+  {
+    name: "Wise Setup",
+    slug: "wise-wallet",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Digital Wallet",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Get your Wise business account set up properly for Amazon to receive USD payouts with real exchange rates and low fees.",
+    icon: Globe2,
+    highlights: ["Real mid-market exchange rate", "Local bank details in 10+ currencies", "Seamless Seller Central connection"]
+  },
+  {
+    name: "Airwallex Setup",
+    slug: "airwallex-wallet",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Digital Wallet",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Open an Airwallex global business account for smooth Amazon payouts, virtual cards, and multi-currency management.",
+    icon: CreditCard,
+    highlights: ["Global accounts in 11+ currencies", "Virtual Visa company cards", "Built for e-commerce sellers"]
+  },
+  {
+    name: "Stripe Setup",
+    slug: "stripe-setup",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Payment Gateway",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Complete Stripe business account setup to accept international customer payments and manage cash flow smoothly.",
+    icon: CreditCard,
+    highlights: ["Accept global card payments", "Verified US business setup", "Smooth e-commerce integration"]
+  },
+  {
+    name: "Chase Bank Setup",
+    slug: "chase-bank",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Physical US Bank",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Get a trusted physical US business bank account with Chase Bank for strong credibility and reliable wholesale payments.",
+    icon: Landmark,
+    highlights: ["Top-tier US physical bank", "High trust with Amazon & suppliers", "Secure domestic & wire transfers"]
+  },
+  {
+    name: "Bank of America Setup",
+    slug: "bank-of-america",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "Physical US Bank",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Open a physical Bank of America business account tailored for international Amazon sellers and wholesale brands.",
+    icon: Landmark,
+    highlights: ["Trusted US physical business bank", "Global wire transfer support", "Smooth Amazon payout verification"]
   }
 ];
 
@@ -185,7 +253,7 @@ export default function ServicesPage() {
             transition={{ duration: 0.6, delay: 0.22 }}
             className="text-white/70 text-base sm:text-lg leading-relaxed"
           >
-            From hands-free FBA store automation and high-ROAS PPC advertising to turnkey US LLC formation and business banking for international founders.
+            From complete USA Amazon Wholesale FBA management and direct brand approvals to turnkey US LLC formation and business banking for global sellers.
           </motion.p>
         </div>
 
