@@ -114,70 +114,48 @@ export const servicesData: ServiceItem[] = [
     highlights: ["Logo & Wordmark Protection", "Serial number in 2 to 3 days", "Instant Amazon Brand Registry access"]
   },
   {
-    name: "Payoneer Setup",
+    name: "Digital Wallets Setup",
     slug: "payoneer-wallet",
     category: "banking",
     categoryLabel: "Banking & Wallets",
-    tag: "Digital Wallet",
+    tag: "Online Wallets",
     tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Set up a verified Payoneer account to receive international Amazon payouts safely with low conversion fees.",
+    description: "Verified digital wallet and payment gateway setup for global Amazon sellers — including Payoneer, Wise, Airwallex, and Stripe.",
     icon: Wallet,
-    highlights: ["Fast account approval", "Multi-currency receiving accounts", "Direct Amazon payout integration"]
+    highlights: ["Payoneer, Wise & Airwallex setup", "Stripe payment gateway ready", "Fast, low-fee Amazon USD payouts"]
   },
   {
-    name: "Wise Setup",
-    slug: "wise-wallet",
-    category: "banking",
-    categoryLabel: "Banking & Wallets",
-    tag: "Digital Wallet",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Get your Wise business account set up properly for Amazon to receive USD payouts with real exchange rates and low fees.",
-    icon: Globe2,
-    highlights: ["Real mid-market exchange rate", "Local bank details in 10+ currencies", "Seamless Seller Central connection"]
-  },
-  {
-    name: "Airwallex Setup",
-    slug: "airwallex-wallet",
-    category: "banking",
-    categoryLabel: "Banking & Wallets",
-    tag: "Digital Wallet",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Open an Airwallex global business account for smooth Amazon payouts, virtual cards, and multi-currency management.",
-    icon: CreditCard,
-    highlights: ["Global accounts in 11+ currencies", "Virtual Visa company cards", "Built for e-commerce sellers"]
-  },
-  {
-    name: "Stripe Setup",
-    slug: "stripe-setup",
-    category: "banking",
-    categoryLabel: "Banking & Wallets",
-    tag: "Payment Gateway",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Complete Stripe business account setup to accept international customer payments and manage cash flow smoothly.",
-    icon: CreditCard,
-    highlights: ["Accept global card payments", "Verified US business setup", "Smooth e-commerce integration"]
-  },
-  {
-    name: "Chase Bank Setup",
+    name: "Physical Bank Setup",
     slug: "chase-bank",
     category: "banking",
     categoryLabel: "Banking & Wallets",
-    tag: "Physical US Bank",
+    tag: "US Physical Banks",
     tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Get a trusted physical US business bank account with Chase Bank for strong credibility and reliable wholesale payments.",
+    description: "Legitimate physical US business bank accounts — including Chase Bank and Bank of America — for strong credibility and smooth wholesale payments.",
     icon: Landmark,
-    highlights: ["Top-tier US physical bank", "High trust with Amazon & suppliers", "Secure domestic & wire transfers"]
+    highlights: ["Chase Bank & Bank of America", "High trust with Amazon & suppliers", "Secure US wire & business banking"]
   },
   {
-    name: "Bank of America Setup",
-    slug: "bank-of-america",
+    name: "Digital Wallets Setup",
+    slug: "payoneer-wallet",
     category: "banking",
     categoryLabel: "Banking & Wallets",
-    tag: "Physical US Bank",
+    tag: "Online Wallets",
     tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Open a physical Bank of America business account tailored for international Amazon sellers and wholesale brands.",
+    description: "Verified digital wallet and payment gateway setup for global Amazon sellers — including Payoneer, Wise, Airwallex, and Stripe.",
+    icon: Wallet,
+    highlights: ["Payoneer, Wise & Airwallex setup", "Stripe payment gateway ready", "Fast, low-fee Amazon USD payouts"]
+  },
+  {
+    name: "Physical Bank Setup",
+    slug: "chase-bank",
+    category: "banking",
+    categoryLabel: "Banking & Wallets",
+    tag: "US Physical Banks",
+    tagColor: "bg-[#ff6b35] text-black font-bold",
+    description: "Legitimate physical US business bank accounts — including Chase Bank and Bank of America — for strong credibility and smooth wholesale payments.",
     icon: Landmark,
-    highlights: ["Trusted US physical business bank", "Global wire transfer support", "Smooth Amazon payout verification"]
+    highlights: ["Chase Bank & Bank of America", "High trust with Amazon & suppliers", "Secure US wire & business banking"]
   }
 ];
 
