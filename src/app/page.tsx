@@ -510,24 +510,6 @@ export default function Home() {
                 icon: Award,
                 desc: "USPTO trademark filing and Amazon Brand Registry enrollment to protect your brand, unlock A+ Content, and defend your listings." 
               },
-              { 
-                title: "A+ Content & EBC", 
-                slug: "a-content-ebc", 
-                icon: Sparkles,
-                desc: "Premium, visually engaging Enhanced Brand Content that boosts conversion rates and builds customer trust." 
-              },
-              { 
-                title: "Amazon PPC Advertising", 
-                slug: "amazon-ppc-advertising", 
-                icon: TrendingUp,
-                desc: "Data-driven ad campaigns designed to minimize ACoS and maximize your revenue potential and sales velocity." 
-              },
-              { 
-                title: "Product Hunting & Sourcing", 
-                slug: "product-hunting", 
-                icon: Search,
-                desc: "Extensive market research to identify winning, high-margin products with low competition for your brand." 
-              },
             ].map((service, idx) => (
               <motion.div
                 key={idx}

@@ -113,13 +113,13 @@ export default function AnimatedGraphSection() {
                   variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.4 } } }}
                   className="font-instrument italic text-4xl sm:text-5xl font-bold text-white tracking-tight"
                 >
-                  30+
+                  300+
                 </motion.span>
                 <motion.span 
                   variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
                   className="text-xs font-semibold uppercase tracking-wider text-[#ff6b35] bg-[#ff6b35]/10 px-2 py-0.5 rounded-full border border-[#ff6b35]/20"
                 >
-                  US & UK Stores
+                  USA Stores
                 </motion.span>
               </motion.div>
               <motion.p
@@ -129,7 +129,7 @@ export default function AnimatedGraphSection() {
                 variants={{ visible: { transition: { staggerChildren: 0.02 } } }}
                 className="text-white/70 text-xs sm:text-sm leading-relaxed font-normal flex flex-wrap gap-x-1"
               >
-                {"Active stores launched, managed, and optimized across US & UK Amazon marketplaces with dedicated account managers.".split(" ").map((w, i) => (
+                {"Active stores launched, managed, and optimized across the USA Amazon marketplace with dedicated account managers.".split(" ").map((w, i) => (
                   <motion.span
                     key={i}
                     variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
@@ -185,7 +185,7 @@ export default function AnimatedGraphSection() {
                   <Image src="/desi-man-2.png" alt="Client 3" fill className="object-cover" />
                 </div>
                 <span className="pl-4 text-xs font-medium text-white/50">
-                  Active Brand Partners
+                  Active Clients
                 </span>
               </motion.div>
             </motion.div>
@@ -200,25 +200,24 @@ export default function AnimatedGraphSection() {
                 className="text-lg sm:text-xl font-light text-white leading-snug flex flex-wrap gap-x-1.5 items-baseline"
               >
                 {[
-                  { text: "“Having", highlight: false },
-                  { text: "our", highlight: false },
-                  { text: "product", highlight: false },
-                  { text: "sourcing,", highlight: false },
-                  { text: "PPC", highlight: false },
-                  { text: "ads,", highlight: false },
-                  { text: "and", highlight: false },
-                  { text: "bank", highlight: false },
-                  { text: "accounts", highlight: false },
-                  { text: "handled", highlight: false },
-                  { text: "by", highlight: false },
-                  { text: "one", highlight: "orange" },
+                  { text: "“One", highlight: "orange" },
                   { text: "team", highlight: "orange" },
-                  { text: "keeps", highlight: false },
+                  { text: "handles", highlight: false },
                   { text: "our", highlight: false },
+                  { text: "wholesale", highlight: false },
+                  { text: "brand", highlight: false },
+                  { text: "approvals,", highlight: false },
+                  { text: "stock", highlight: false },
+                  { text: "buying,", highlight: false },
+                  { text: "and", highlight: false },
+                  { text: "shipments,", highlight: false },
+                  { text: "keeping", highlight: false },
+                  { text: "our", highlight: false },
+                  { text: "Amazon", highlight: false },
                   { text: "store", highlight: false },
-                  { text: "profitable", highlight: "white-italic" },
-                  { text: "and", highlight: "white-italic" },
-                  { text: "stress-free.”", highlight: false },
+                  { text: "safe", highlight: "white-italic" },
+                  { text: "and", highlight: false },
+                  { text: "profitable.”", highlight: "white-italic" },
                 ].map((item, idx) => (
                   <motion.span
                     key={idx}
@@ -322,7 +321,7 @@ export default function AnimatedGraphSection() {
                 {[
                   "Daily Inventory & Shipment Sync",
                   "Active PPC Bid & Keyword Control",
-                  "Account Health & Buy-Box Defense",
+                  "Weekly Sales & Profit Reporting",
                 ].map((text, idx) => (
                   <motion.div
                     key={idx}

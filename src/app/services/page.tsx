@@ -35,16 +35,6 @@ export interface ServiceItem {
 
 export const servicesData: ServiceItem[] = [
   {
-    name: "A+ Content & EBC",
-    slug: "a-content-ebc",
-    category: "amazon",
-    categoryLabel: "Amazon Growth",
-    tag: "Conversion Booster",
-    description: "Premium, visually engaging Enhanced Brand Content that boosts conversion rates and builds customer trust.",
-    icon: PenTool,
-    highlights: ["High-resolution visual storytelling", "Competitor comparison tables", "Boosts conversion by up to 20%"]
-  },
-  {
     name: "Amazon Account Creation",
     slug: "amazon-account-creation",
     category: "amazon",
@@ -54,17 +44,6 @@ export const servicesData: ServiceItem[] = [
     description: "End-to-end US Amazon Seller Central setup with verified business credentials, tax ID integration, and full account health optimization.",
     icon: UserPlus,
     highlights: ["US-based business entity setup", "Tax ID & EIN registration", "Full account health from day one"]
-  },
-  {
-    name: "Amazon PPC Management",
-    slug: "amazon-ppc-advertising",
-    category: "amazon",
-    categoryLabel: "Amazon Growth",
-    tag: "3x–8x ROAS",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Data-driven sponsored ads management with aggressive bid optimization, negative keyword pruning, and weekly A/B testing for maximum ROAS.",
-    icon: TrendingUp,
-    highlights: ["Sponsored Products, Brands & Display", "Daily bid & budget optimization", "Transparent weekly reporting"]
   },
   {
     name: "FBA Store Automation",
@@ -78,47 +57,15 @@ export const servicesData: ServiceItem[] = [
     highlights: ["End-to-end hands-free operation", "Daily store management & health checks", "Full account scaling & optimization"]
   },
   {
-    name: "Amazon Product Hunting",
-    slug: "product-hunting",
-    category: "amazon",
-    categoryLabel: "Amazon Growth",
-    tag: "Winning Products",
-    description: "Advanced Helium 10 & Jungle Scout product research identifying low-competition, high-demand products with proven margin potential.",
-    icon: Search,
-    highlights: ["Helium 10 & Jungle Scout powered", "Competitor & supplier analysis", "Margin & demand validation"]
-  },
-  {
-    name: "Wyoming LLC Formation",
-    slug: "wyoming-llc",
+    name: "LLC Formation",
+    slug: "llc-formation",
     category: "llc",
     categoryLabel: "US Corporate",
-    tag: "Zero State Tax",
+    tag: "All US States",
     tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "The gold standard privacy-first LLC. Zero state income tax, anonymous ownership, and the strongest asset protection laws in the US.",
+    description: "Complete US LLC company formation with EIN, registered agent, and all legal documentation to operate your Amazon business globally.",
     icon: Building2,
-    highlights: ["Wyoming state fee covered", "Anonymous ownership available", "Zero state income tax"]
-  },
-  {
-    name: "Florida LLC Formation",
-    slug: "florida-llc",
-    category: "llc",
-    categoryLabel: "US Corporate",
-    tag: "Prime Logistics",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "East Coast commerce hub with direct Sunbiz electronic processing, zero personal income tax, and prime logistics gateway.",
-    icon: Globe2,
-    highlights: ["Florida state fee covered", "Direct Sunbiz electronic processing", "Prime East Coast logistics gateway"]
-  },
-  {
-    name: "Texas LLC Formation",
-    slug: "texas-llc",
-    category: "llc",
-    categoryLabel: "US Corporate",
-    tag: "Prestige Entity",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Commercial powerhouse entity in the #2 US economy, with central logistics access across 25+ Amazon fulfillment centers.",
-    icon: Landmark,
-    highlights: ["Texas SOS filing included", "No Personal State Income Tax", "Tier-1 US Commercial Banking Weight"]
+    highlights: ["Wyoming, Florida & Texas options", "EIN & Registered Agent included", "Complete US legal documentation"]
   },
   {
     name: "Wholesale Account Management",

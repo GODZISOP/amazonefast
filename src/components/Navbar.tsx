@@ -34,6 +34,12 @@ export const accountManagementList = [
   { name: "Private Label Account Management", slug: "amazon-private-label" }
 ];
 
+export const privateLabelSubList = [
+  { name: "A+ Content & EBC", slug: "a-content-ebc" },
+  { name: "Amazon PPC Advertising", slug: "amazon-ppc-advertising" },
+  { name: "Product Hunting & Sourcing", slug: "product-hunting" }
+];
+
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
@@ -41,8 +47,10 @@ export default function Navbar() {
   const [isMobilePhysicalBankOpen, setIsMobilePhysicalBankOpen] = useState(false);
   const [isMobileLLCOpen, setIsMobileLLCOpen] = useState(false);
   const [isMobileWholesaleOpen, setIsMobileWholesaleOpen] = useState(false);
+  const [isMobilePrivateLabelOpen, setIsMobilePrivateLabelOpen] = useState(false);
   const [desktopActiveDropdown, setDesktopActiveDropdown] = useState<"bank" | "llc" | "wholesale" | null>(null);
   const [isDesktopPhysicalBankOpen, setIsDesktopPhysicalBankOpen] = useState(false);
+  const [isDesktopPrivateLabelOpen, setIsDesktopPrivateLabelOpen] = useState(false);
   const [isDesktopServicesOpen, setIsDesktopServicesOpen] = useState(false);
   const servicesMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -51,6 +59,8 @@ export default function Navbar() {
       if (servicesMenuRef.current && !servicesMenuRef.current.contains(event.target as Node)) {
         setIsDesktopServicesOpen(false);
         setDesktopActiveDropdown(null);
+        setIsDesktopPhysicalBankOpen(false);
+        setIsDesktopPrivateLabelOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -241,23 +251,40 @@ export default function Navbar() {
                     )}
                   </div>
 
+                </div>
+
+                {/* Column 2: Management & Brand Services */}
+                <div className="flex flex-col gap-0.5">
                   {/* 4. Account Management Dropdown */}
                   <div
                     className="relative"
                     onMouseEnter={() => setDesktopActiveDropdown("wholesale")}
-                    onMouseLeave={() => setDesktopActiveDropdown(null)}
+                    onMouseLeave={() => {
+                      setDesktopActiveDropdown(null);
+                      setIsDesktopPrivateLabelOpen(false);
+                    }}
                   >
                     <div className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${desktopActiveDropdown === "wholesale" ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/10"}`}>
-                      <Link href="/services/amazon-wholesale-fba" className="flex-1">
+                      <Link
+                        href="/services/amazon-wholesale-fba"
+                        onClick={() => {
+                          setIsDesktopServicesOpen(false);
+                          setDesktopActiveDropdown(null);
+                          setIsDesktopPrivateLabelOpen(false);
+                        }}
+                        className="flex-1"
+                      >
                         Account Management
                       </Link>
                       <button
+                        type="button"
+                        aria-label="Toggle Account Management submenu"
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
-                          setDesktopActiveDropdown("wholesale");
+                          setDesktopActiveDropdown((prev) => (prev === "wholesale" ? null : "wholesale"));
                         }}
-                        className="p-0.5 hover:text-[#ff6b35] transition-colors"
+                        className="p-0.5 hover:text-[#ff6b35] transition-colors cursor-pointer"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${desktopActiveDropdown === "wholesale" ? "rotate-180 text-[#ff6b35]" : "opacity-70"}`}><path d="m6 9 6 6 6-6"/></svg>
                       </button>
@@ -266,25 +293,84 @@ export default function Navbar() {
                     {desktopActiveDropdown === "wholesale" && (
                       <div className="absolute left-0 top-full w-full pt-1 z-[60]">
                         <div className="bg-[#161616] border border-white/10 rounded-xl p-1.5 flex flex-col gap-0.5 shadow-2xl">
-                          <Link href="/services/amazon-wholesale-fba" className="text-white/70 hover:text-white hover:bg-white/10 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between group/sub">
+                          <Link
+                            href="/services/amazon-wholesale-fba"
+                            onClick={() => {
+                              setIsDesktopServicesOpen(false);
+                              setDesktopActiveDropdown(null);
+                              setIsDesktopPrivateLabelOpen(false);
+                            }}
+                            className="text-white/70 hover:text-white hover:bg-white/10 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between group/sub"
+                          >
                             <span>Wholesale Account Management</span>
                             <ArrowUpRight size={12} className="opacity-0 group-hover/sub:opacity-100 transition-opacity text-[#ff6b35]" />
                           </Link>
-                          <Link href="/services/amazon-private-label" className="text-white/70 hover:text-white hover:bg-white/10 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between group/sub">
-                            <span>Private Label Management</span>
-                            <ArrowUpRight size={12} className="opacity-0 group-hover/sub:opacity-100 transition-opacity text-[#ff6b35]" />
-                          </Link>
+
+                          <div className="w-full h-px bg-white/10 my-0.5"></div>
+
+                          {/* Private Label Management Nested Dropdown */}
+                          <div
+                            className="relative"
+                            onMouseEnter={() => setIsDesktopPrivateLabelOpen(true)}
+                            onMouseLeave={() => setIsDesktopPrivateLabelOpen(false)}
+                          >
+                            <div
+                              className={`w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${isDesktopPrivateLabelOpen ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/10"}`}
+                            >
+                              <Link
+                                href="/services/amazon-private-label"
+                                onClick={() => {
+                                  setIsDesktopServicesOpen(false);
+                                  setDesktopActiveDropdown(null);
+                                  setIsDesktopPrivateLabelOpen(false);
+                                }}
+                                className="flex-1"
+                              >
+                                Private Label Management
+                              </Link>
+                              <button
+                                type="button"
+                                aria-label="Toggle Private Label services"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  setIsDesktopPrivateLabelOpen((prev) => !prev);
+                                }}
+                                className="p-0.5 hover:text-[#ff6b35] transition-colors cursor-pointer"
+                              >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${isDesktopPrivateLabelOpen ? "rotate-180 text-[#ff6b35]" : "opacity-70"}`}><path d="m6 9 6 6 6-6"/></svg>
+                              </button>
+                            </div>
+
+                            {isDesktopPrivateLabelOpen && (
+                              <div className="bg-white/[0.04] border border-white/10 rounded-xl p-1 flex flex-col gap-0.5 ml-2 mt-1 mb-1">
+                                {privateLabelSubList.map((service) => (
+                                  <Link
+                                    key={service.slug}
+                                    href={`/services/${service.slug}`}
+                                    onClick={() => {
+                                      setIsDesktopServicesOpen(false);
+                                      setDesktopActiveDropdown(null);
+                                      setIsDesktopPrivateLabelOpen(false);
+                                    }}
+                                    className="text-white/70 hover:text-white hover:bg-white/10 px-2 py-1 rounded-md text-[11px] font-medium transition-colors flex items-center justify-between group/subPL"
+                                  >
+                                    <span>{service.name}</span>
+                                    <ArrowUpRight size={11} className="opacity-0 group-hover/subPL:opacity-100 transition-opacity text-[#ff6b35]" />
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     )}
                   </div>
-                </div>
 
-                {/* Column 2: Standalone Services */}
-                <div className="flex flex-col gap-0.5" >
                   {/* 5. Brand Approvals */}
                   <Link 
                     href="/services/brand-approvals" 
+                    onClick={() => setIsDesktopServicesOpen(false)}
                     className="text-white/70 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center justify-between group/link"
                   >
                     <span>Brand Approval</span>
@@ -294,36 +380,10 @@ export default function Navbar() {
                   {/* 6. Trademark & Brand Registry */}
                   <Link 
                     href="/services/trademark-brand-registry" 
+                    onClick={() => setIsDesktopServicesOpen(false)}
                     className="text-white/70 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center justify-between group/link"
                   >
                     <span>Trademark & Brand Registry</span>
-                    <ArrowUpRight size={14} className="opacity-0 group-hover/link:opacity-100 transition-opacity text-[#ff6b35]" />
-                  </Link>
-
-                  {/* A+ Content & EBC */}
-                  <Link 
-                    href="/services/a-content-ebc" 
-                    className="text-white/70 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center justify-between group/link"
-                  >
-                    <span>A+ Content & EBC</span>
-                    <ArrowUpRight size={14} className="opacity-0 group-hover/link:opacity-100 transition-opacity text-[#ff6b35]" />
-                  </Link>
-
-                  {/* 7. Amazon PPC Advertising */}
-                  <Link 
-                    href="/services/amazon-ppc-advertising" 
-                    className="text-white/70 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center justify-between group/link"
-                  >
-                    <span>Amazon PPC Advertising</span>
-                    <ArrowUpRight size={14} className="opacity-0 group-hover/link:opacity-100 transition-opacity text-[#ff6b35]" />
-                  </Link>
-
-                  {/* 8. Product Hunting & Sourcing */}
-                  <Link 
-                    href="/services/product-hunting" 
-                    className="text-white/70 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center justify-between group/link"
-                  >
-                    <span>Product Hunting & Sourcing</span>
                     <ArrowUpRight size={14} className="opacity-0 group-hover/link:opacity-100 transition-opacity text-[#ff6b35]" />
                   </Link>
                 </div>
@@ -518,12 +578,58 @@ export default function Navbar() {
                 }}
                 className="overflow-hidden flex flex-col gap-2 pl-3 border-l border-white/10"
               >
-                {accountManagementList.map((service) => (
-                  <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white/60 hover:text-[#ff6b35] text-sm font-medium transition-colors py-1 flex items-center justify-between">
-                    {service.name}
-                    <ArrowUpRight size={14} className="text-[#ff6b35]" />
+                <Link
+                  href="/services/amazon-wholesale-fba"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-white/60 hover:text-[#ff6b35] text-sm font-medium transition-colors py-1 flex items-center justify-between"
+                >
+                  <span>Wholesale Account Management</span>
+                  <ArrowUpRight size={14} className="text-[#ff6b35]" />
+                </Link>
+
+                {/* Mobile Private Label Nested Dropdown */}
+                <div className="flex items-center justify-between mt-1 border-t border-white/10 pt-2">
+                  <Link
+                    href="/services/amazon-private-label"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex-1 text-white/60 hover:text-[#ff6b35] text-sm font-medium transition-colors py-1"
+                  >
+                    Private Label Management
                   </Link>
-                ))}
+                  <button
+                    type="button"
+                    aria-label="Toggle Private Label services"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsMobilePrivateLabelOpen(!isMobilePrivateLabelOpen);
+                    }}
+                    className="p-1.5 text-white/60 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${isMobilePrivateLabelOpen ? 'rotate-180 text-[#ff6b35]' : ''}`}><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{
+                    height: isMobilePrivateLabelOpen ? 'auto' : 0,
+                    opacity: isMobilePrivateLabelOpen ? 1 : 0,
+                    marginTop: isMobilePrivateLabelOpen ? 4 : 0
+                  }}
+                  className="overflow-hidden flex flex-col gap-2 pl-3 border-l border-white/10"
+                >
+                  {privateLabelSubList.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-white/50 hover:text-[#ff6b35] text-sm font-medium transition-colors py-1 flex items-center justify-between"
+                    >
+                      <span>{service.name}</span>
+                      <ArrowUpRight size={13} className="text-white/30" />
+                    </Link>
+                  ))}
+                </motion.div>
               </motion.div>
 
               {/* 5. Brand Approval */}
@@ -543,28 +649,6 @@ export default function Navbar() {
                 className="text-white/80 hover:text-[#ff6b35] text-base font-medium transition-colors py-1 flex items-center justify-between group"
               >
                 <span>Trademark & Brand Registry</span>
-                <ArrowUpRight size={14} className="text-white/30 group-hover:text-[#ff6b35] transition-colors" />
-              </Link>
-
-              <div className="w-full h-px bg-white/10 my-1"></div>
-
-              {/* 7. Amazon PPC Advertising */}
-              <Link 
-                href="/services/amazon-ppc-advertising" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="text-white/80 hover:text-[#ff6b35] text-base font-medium transition-colors py-1 flex items-center justify-between group"
-              >
-                <span>Amazon PPC Advertising</span>
-                <ArrowUpRight size={14} className="text-white/30 group-hover:text-[#ff6b35] transition-colors" />
-              </Link>
-
-              {/* 8. Product Hunting & Sourcing */}
-              <Link 
-                href="/services/product-hunting" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="text-white/80 hover:text-[#ff6b35] text-base font-medium transition-colors py-1 flex items-center justify-between group"
-              >
-                <span>Product Hunting & Sourcing</span>
                 <ArrowUpRight size={14} className="text-white/30 group-hover:text-[#ff6b35] transition-colors" />
               </Link>
 
