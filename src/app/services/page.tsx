@@ -134,28 +134,6 @@ export const servicesData: ServiceItem[] = [
     description: "Legitimate physical US business bank accounts — including Chase Bank and Bank of America — for strong credibility and smooth wholesale payments.",
     icon: Landmark,
     highlights: ["Chase Bank & Bank of America", "High trust with Amazon & suppliers", "Secure US wire & business banking"]
-  },
-  {
-    name: "Digital Wallets Setup",
-    slug: "payoneer-wallet",
-    category: "banking",
-    categoryLabel: "Banking & Wallets",
-    tag: "Online Wallets",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Verified digital wallet and payment gateway setup for global Amazon sellers — including Payoneer, Wise, Airwallex, and Stripe.",
-    icon: Wallet,
-    highlights: ["Payoneer, Wise & Airwallex setup", "Stripe payment gateway ready", "Fast, low-fee Amazon USD payouts"]
-  },
-  {
-    name: "Physical Bank Setup",
-    slug: "chase-bank",
-    category: "banking",
-    categoryLabel: "Banking & Wallets",
-    tag: "US Physical Banks",
-    tagColor: "bg-[#ff6b35] text-black font-bold",
-    description: "Legitimate physical US business bank accounts — including Chase Bank and Bank of America — for strong credibility and smooth wholesale payments.",
-    icon: Landmark,
-    highlights: ["Chase Bank & Bank of America", "High trust with Amazon & suppliers", "Secure US wire & business banking"]
   }
 ];
 
