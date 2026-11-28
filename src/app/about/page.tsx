@@ -52,21 +52,21 @@ export default function AboutPage() {
 
       {/* Cinematic Globe Video Background for the Hero Section */}
       <div
-        className="absolute top-0 left-0 w-full h-[600px] md:h-[800px] pointer-events-none z-0 overflow-hidden"
+        className="absolute top-0 left-0 w-full h-[650px] md:h-[850px] pointer-events-none z-0 overflow-hidden"
         style={{
-          maskImage: "radial-gradient(ellipse at top center, black 0%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(ellipse at top center, black 0%, transparent 80%)"
+          maskImage: "radial-gradient(ellipse at center 45%, black 0%, transparent 78%)",
+          WebkitMaskImage: "radial-gradient(ellipse at center 45%, black 0%, transparent 78%)"
         }}
       >
         <div className="absolute inset-0 bg-[#ff6b35]/20 mix-blend-color z-10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#ff6b35]/30 to-transparent mix-blend-overlay z-10" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent z-20" />
         <video 
           autoPlay 
           muted 
           loop 
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover opacity-80 translate-y-16 md:translate-y-32 scale-110"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-80 scale-110"
           style={{ filter: "hue-rotate(140deg) saturate(1.5)" }}
           poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/82e7eb75-c65f-490a-99b5-f3d1cad54200.webp"
         >
