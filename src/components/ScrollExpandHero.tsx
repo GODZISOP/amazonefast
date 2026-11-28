@@ -15,10 +15,6 @@ const MODES = {
     overlayStart: 0.42,
     overlayDrop: 0.26,
     label: "Video",
-    intro:
-      "We help you start and grow your Amazon business step by step. From account setup to daily store work, our team handles the hard parts so you can focus on selling.",
-    intro2:
-      "Whether you want to sell wholesale or build your own private label brand, we guide you with simple steps, clear reports and real support.",
   },
   image: {
     bg: "/section2-highres.jpg",
@@ -28,10 +24,6 @@ const MODES = {
     overlayStart: 0.5,
     overlayDrop: 0.28,
     label: "Image",
-    intro:
-      "A strong Amazon business starts with a safe seller account. We create and verify your account the right way, so it stays healthy from day one.",
-    intro2:
-      "After that, we help with your USA LLC, bank or wallet setup, brand approvals and listings, all in one place.",
   },
 } as const;
 
@@ -404,55 +396,6 @@ export default function ScrollExpandHero() {
           </div>
         </div>
       </section>
-
-      {/* Info section (dark + orange theme) */}
-      <motion.section
-        className="relative w-full bg-[#0a0a0a] text-white px-8 md:px-16 py-12 lg:py-24 overflow-hidden"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#ff6b35]/15 blur-[140px] rounded-full pointer-events-none" />
-        <div className="relative mx-auto max-w-[896px]">
-          <p
-            className="uppercase mb-4 text-[#ff6b35]"
-            style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.3em" }}
-          >
-            Who We Are
-          </p>
-
-          <h2 className="text-[36px] md:text-[60px] font-semibold tracking-[-0.05em] text-white mb-8 max-w-[768px] leading-[1.08]">
-            We help you build a strong{" "}
-            <span className="text-[#ff6b35]">Amazon business.</span>
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <p className="text-[18px] leading-[32px] text-white/70">{cfg.intro}</p>
-            <p className="text-[18px] leading-[32px] text-white/70">{cfg.intro2}</p>
-          </div>
-
-          <div className="w-full mt-20 h-px bg-gradient-to-r from-[#ff6b35]/60 via-white/10 to-transparent" />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 py-16">
-            {[
-              { k: "Focus", v: "USA Amazon Wholesale" },
-              { k: "Support", v: "Daily account help" },
-              { k: "Clients", v: "300+ active sellers" },
-            ].map((m) => (
-              <div key={m.k}>
-                <p
-                  className="uppercase mb-3 text-white/40"
-                  style={{ fontSize: 12, letterSpacing: "0.22em" }}
-                >
-                  {m.k}
-                </p>
-                <p className="text-[18px] font-medium text-white">{m.v}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
     </div>
   );
 }
