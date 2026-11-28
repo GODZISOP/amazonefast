@@ -82,8 +82,10 @@ export default function ScrollExpandHero() {
       const { vw, vh, mobile, wMax, hMax } = dimsRef.current;
       const cfg = MODES[modeRef.current];
 
-      const wCur = Math.min(vw * 0.95, 300 + p * (mobile ? 650 : 1250));
-      const hCur = Math.min(vh * 0.85, 400 + p * (mobile ? 200 : 400));
+      const wBase = mobile ? 270 : 300;
+      const hBase = mobile ? 360 : 400;
+      const wCur = Math.min(vw * (mobile ? 0.94 : 0.95), wBase + p * (mobile ? 680 : 1250));
+      const hCur = Math.min(vh * (mobile ? 0.82 : 0.85), hBase + p * (mobile ? 240 : 400));
       const insetX = Math.max(0, (wMax - wCur) * 0.5);
       const insetY = Math.max(0, (hMax - hCur) * 0.5);
 
@@ -91,7 +93,7 @@ export default function ScrollExpandHero() {
         frameRef.current.style.clipPath = `inset(${insetY.toFixed(1)}px ${insetX.toFixed(1)}px round 16px)`;
       }
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${(wCur / 300).toFixed(3)}, ${(hCur / 400).toFixed(3)})`;
+        glowRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${(wCur / wBase).toFixed(3)}, ${(hCur / hBase).toFixed(3)})`;
       }
       if (overlayRef.current) {
         overlayRef.current.style.opacity = (
@@ -110,7 +112,8 @@ export default function ScrollExpandHero() {
         line2Ref.current.style.transform = `translate3d(${travel.toFixed(2)}vw,0,0)`;
       }
       if (indicatorRef.current) {
-        indicatorRef.current.style.transform = `translate3d(-50%, ${(vh / 2 + hCur / 2 + 34).toFixed(1)}px, 0)`;
+        const indY = Math.min(vh - 75, vh / 2 + hCur / 2 + (mobile ? 22 : 34));
+        indicatorRef.current.style.transform = `translate3d(-50%, ${indY.toFixed(1)}px, 0)`;
         indicatorRef.current.style.opacity = p > 0.14 ? "0" : "1";
       }
     };
@@ -120,7 +123,7 @@ export default function ScrollExpandHero() {
     const tick = () => {
       const diff = targetRef.current - shownRef.current;
       if (Math.abs(diff) > 0.0003) {
-        shownRef.current += diff * 0.1;
+        shownRef.current += diff * 0.06;
       } else {
         shownRef.current = targetRef.current;
       }
@@ -176,7 +179,7 @@ export default function ScrollExpandHero() {
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (handleDelta(e.deltaY, e.deltaY * 0.00042)) e.preventDefault();
+      if (handleDelta(e.deltaY, e.deltaY * 0.00028)) e.preventDefault();
     };
 
     const onTouchStart = (e: TouchEvent) => {
@@ -187,7 +190,7 @@ export default function ScrollExpandHero() {
       if (touchYRef.current === null || !e.touches.length) return;
       const y = e.touches[0].clientY;
       const dy = touchYRef.current - y;
-      const amount = dy * (dy > 0 ? 0.0028 : 0.004);
+      const amount = dy * (dy > 0 ? 0.0016 : 0.0022);
       if (handleDelta(dy, amount)) e.preventDefault();
       touchYRef.current = y;
     };
@@ -241,11 +244,11 @@ export default function ScrollExpandHero() {
   const cfg = MODES[mode];
 
   const titleStyle: React.CSSProperties = {
-    fontSize: "clamp(2.5rem, 6vw, 6rem)",
-    lineHeight: 0.9,
+    fontSize: "clamp(2rem, 5.5vw, 5.5rem)",
+    lineHeight: 0.92,
     letterSpacing: "-0.06em",
     willChange: "transform",
-    textShadow: "0 6px 40px rgba(0,0,0,0.55)",
+    textShadow: "0 6px 40px rgba(0,0,0,0.65)",
   };
 
   return (
@@ -256,7 +259,7 @@ export default function ScrollExpandHero() {
         style={{ contain: "layout style paint" }}
       >
         {/* Video / Image switch */}
-        <div className="absolute top-20 sm:top-24 right-4 z-[60] flex items-center p-[6px] rounded-[12px] border border-white/15 bg-black/50 backdrop-blur-md shadow-2xl">
+        <div className="absolute top-24 sm:top-28 right-4 sm:right-8 z-[60] flex items-center p-[6px] rounded-[12px] border border-white/15 bg-black/55 backdrop-blur-md shadow-2xl">
           {(["video", "image"] as MediaMode[]).map((m) => (
             <button
               key={m}
