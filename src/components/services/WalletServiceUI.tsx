@@ -15,25 +15,11 @@ export default function WalletServiceUI({ data }: WalletServiceUIProps) {
   return (
     <div className="bg-[#0a0a0a] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden relative">
       {/* FIRST HERO SECTION WITH BANK ACCOUNT 3D BACKGROUND IMAGE */}
-      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
-        {/* Background Image shifted down below navbar so top of BANK ACCOUNT is completely visible */}
-        <div className="absolute inset-x-0 top-14 sm:top-20 bottom-0 z-0">
-          <Image
-            src="/bank-account-bg.jpg"
-            alt="Bank & Digital Wallet Setup"
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-top"
-          />
-          {/* Smooth top & bottom blend */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/60 via-transparent to-[#0a0a0a]" />
-        </div>
-
+      <section className="relative w-full min-h-[auto] sm:min-h-[94vh] flex flex-col justify-between pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        
         {/* Top Breadcrumb */}
-        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/70 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10 mb-2 sm:mb-0">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest text-white/70 bg-black/50 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/10">
             <Link href="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <Link href="/services" className="hover:text-white transition">Services</Link>
@@ -42,41 +28,56 @@ export default function WalletServiceUI({ data }: WalletServiceUIProps) {
           </div>
         </div>
 
-        {/* Bottom Left & Right Text (No center box — keeps 3D sculpture & BANK ACCOUNT text 100% visible) */}
-        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        {/* 3D Visual: Dedicated showcase on mobile (complete BANK ACCOUNT 3D art visible), full-bleed background on desktop */}
+        <div className="relative sm:absolute inset-x-0 top-0 sm:top-14 sm:bottom-0 z-0 w-full h-[220px] xs:h-[260px] sm:h-auto my-2 sm:my-0">
+          <Image
+            src="/bank-account-bg.jpg"
+            alt="Bank & Digital Wallet Setup"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-contain sm:object-cover object-center sm:object-top"
+          />
+          {/* Smooth blend */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/40 via-transparent to-[#040201] sm:from-[#040201]/60 sm:via-transparent sm:to-[#0a0a0a]" />
+        </div>
+
+        {/* Bottom Left & Right Text (Responsive stack on mobile, side-by-side on desktop) */}
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-4 sm:mt-auto pt-2 sm:pt-40 md:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
             
             {/* Left Side: Badge + Heading */}
-            <div className="max-w-md space-y-3 text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-xs font-semibold">
-                <ShieldCheck size={14} />
+            <div className="max-w-xl space-y-3 sm:space-y-3.5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-[11px] sm:text-xs font-semibold">
+                <ShieldCheck size={14} className="shrink-0" />
                 <span>Verified Amazon Payout & Business Banking</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-                Global Bank & Digital Wallet <br />
+                Global Bank & Digital Wallet <br className="hidden xs:inline" />
                 <span className="text-[#ff6b35]">Setup for Amazon Sellers</span>
               </h1>
             </div>
 
             {/* Right Side: Easy Wording + CTA Buttons */}
             <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
-              <p className="text-white/85 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+              <p className="text-white/85 text-xs sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
                 We set up and verify your Payoneer and business banking account with matching documents so you can receive your Amazon payouts safely with low fees.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                 <Link 
                   href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`} 
                   target="_blank"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#ff6b35] hover:bg-[#e55a2b] text-white rounded-full font-bold text-sm transition-all shadow-lg shadow-[#ff6b35]/30 hover:scale-105"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#ff6b35] hover:bg-[#e55a2b] text-white rounded-full font-bold text-sm transition-all shadow-lg shadow-[#ff6b35]/30 hover:scale-105"
                 >
                   <span>Get Started on WhatsApp</span>
                   <ArrowUpRight size={16} />
                 </Link>
                 <Link
                   href="#pricing"
-                  className="px-5 py-3.5 rounded-full bg-black/55 backdrop-blur-md hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/15 transition-colors"
+                  className="w-full sm:w-auto text-center px-5 py-3.5 rounded-full bg-black/55 backdrop-blur-md hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/15 transition-colors"
                 >
                   View All Benefits
                 </Link>
