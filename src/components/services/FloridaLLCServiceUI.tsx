@@ -105,23 +105,10 @@ export default function FloridaLLCServiceUI({ data }: FloridaLLCServiceUIProps) 
     <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24 border-t border-white/5">
       
       {/* FIRST HERO SECTION WITH FLORIDA LLC STUDIO LAPTOP BACKGROUND */}
-      <section className="relative w-full min-h-[660px] sm:min-h-[94vh] flex flex-col justify-between pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
-        {/* Background Laptop Image */}
-        <div className="absolute inset-x-0 top-12 sm:top-16 bottom-0 z-0">
-          <Image
-            src="/florida-llc-laptop.jpg"
-            alt="Florida LLC Formation"
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/85 via-[#040201]/50 to-[#0a0400] sm:from-black/35 sm:via-transparent sm:to-[#0a0400]" />
-        </div>
-
+      <section className="relative w-full min-h-[auto] sm:min-h-[94vh] flex flex-col justify-between pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        
         {/* Top Breadcrumb */}
-        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10">
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mb-2 sm:mb-0">
           <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest text-white/75 bg-black/50 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/10">
             <Link href="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
@@ -131,8 +118,22 @@ export default function FloridaLLCServiceUI({ data }: FloridaLLCServiceUIProps) 
           </div>
         </div>
 
+        {/* 3D Visual: Dedicated showcase on mobile (complete laptop mockup visible), full-bleed background on desktop */}
+        <div className="relative sm:absolute inset-x-0 top-0 sm:top-12 sm:bottom-0 z-0 w-full h-[220px] xs:h-[260px] sm:h-auto my-2 sm:my-0">
+          <Image
+            src="/florida-llc-laptop.jpg"
+            alt="Florida LLC Formation"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-contain sm:object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/40 via-transparent to-[#040201] sm:from-black/35 sm:via-transparent sm:to-[#0a0400]" />
+        </div>
+
         {/* Bottom Left & Right Text (Responsive stack on mobile, side-by-side on desktop) */}
-        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-16 sm:pt-40 md:pt-56">
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-4 sm:mt-auto pt-2 sm:pt-40 md:pt-56">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
             
             {/* Left Side: Badge + Heading */}
