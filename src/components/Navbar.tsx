@@ -471,17 +471,27 @@ export default function Navbar() {
                 <ArrowUpRight size={14} className="text-white/30 group-hover:text-[#ff6b35] transition-colors" />
               </Link>
 
-              {/* 2. Mobile Bank Account Creation Dropdown */}
-              <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsMobileBankCreationOpen(!isMobileBankCreationOpen);
-                }}
-                className="text-white/80 hover:text-[#ff6b35] text-base font-medium transition-colors flex items-center justify-between text-left py-1"
-              >
-                <span>Bank Account Creation</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${isMobileBankCreationOpen ? 'rotate-180 text-[#ff6b35]' : ''}`}><path d="m6 9 6 6 6-6"/></svg>
-              </button>
+              {/* 2. Mobile Bank Account Creation */}
+              <div className="flex items-center justify-between py-1">
+                <Link
+                  href="/services/payoneer-wallet"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-white/80 hover:text-[#ff6b35] text-base font-medium transition-colors flex-1"
+                >
+                  Bank Account Creation
+                </Link>
+                <button 
+                  type="button"
+                  aria-label="Toggle bank accounts"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsMobileBankCreationOpen(!isMobileBankCreationOpen);
+                  }}
+                  className="p-2 -mr-2 text-white/60 hover:text-[#ff6b35] transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${isMobileBankCreationOpen ? 'rotate-180 text-[#ff6b35]' : ''}`}><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
               
               <motion.div 
                 initial={{ height: 0, opacity: 0 }}
@@ -492,6 +502,9 @@ export default function Navbar() {
                 }}
                 className="overflow-hidden flex flex-col gap-2 pl-3 border-l border-white/10"
               >
+                <Link href="/services/payoneer-wallet" onClick={() => setIsMobileMenuOpen(false)} className="text-[#ff6b35] font-semibold text-sm transition-colors py-1">
+                  ★ Overview & Digital Wallets
+                </Link>
                 {bankAccountsList.map((service) => (
                   <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="text-white/60 hover:text-[#ff6b35] text-sm font-medium transition-colors py-1">
                     {service.name}
