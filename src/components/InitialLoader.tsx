@@ -14,12 +14,12 @@ export default function InitialLoader() {
     // Simulate loading time (e.g., waiting for assets)
     const timer = setTimeout(() => {
       setIsLoading(false);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     }, 500); // 0.5 seconds delay before doors open
 
     return () => {
       clearTimeout(timer);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     };
   }, []);
 

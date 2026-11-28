@@ -30,15 +30,16 @@ const MODES = {
 const ORANGE = "#ff6b35";
 
 /**
- * Wheel / touch driven expand hero.
+ * Native sticky scroll-driven expand hero (desktop only).
  * Zero-lag GPU rendering: the media container keeps its max size and expands
  * smoothly via `clip-path: inset(...)` + `transform: translate3d(...)`, avoiding
  * layout reflows and video-surface reallocations during scroll.
  */
 export default function ScrollExpandHero() {
   const [mode, setMode] = useState<MediaMode>("video");
+  const [isDesktop, setIsDesktop] = useState(false);
 
-  const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -51,10 +52,15 @@ export default function ScrollExpandHero() {
   const targetRef = useRef(0);
   const shownRef = useRef(0);
   const lastDrawnRef = useRef(-1);
-  const engagedRef = useRef(false);
-  const snapYRef = useRef(0);
-  const touchYRef = useRef<number | null>(null);
   const dimsRef = useRef({ vw: 1440, vh: 900, mobile: false, wMax: 1368, hMax: 765 });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     modeRef.current = mode;
@@ -62,14 +68,15 @@ export default function ScrollExpandHero() {
   }, [mode]);
 
   useEffect(() => {
+    if (!isDesktop) return;
     let raf = 0;
 
     const measure = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const mobile = vw < 768;
-      const wMax = Math.min(vw * 0.95, mobile ? 950 : 1550);
-      const hMax = Math.min(vh * 0.85, mobile ? 600 : 800);
+      const wMax = Math.min(vw * (mobile ? 0.94 : 0.95), mobile ? 950 : 1550);
+      const hMax = Math.min(vh * (mobile ? 0.82 : 0.85), mobile ? 600 : 800);
       dimsRef.current = { vw, vh, mobile, wMax, hMax };
       if (frameRef.current) {
         frameRef.current.style.width = `${wMax}px`;
@@ -118,12 +125,26 @@ export default function ScrollExpandHero() {
       }
     };
 
-    measure();
+    const updateFromScroll = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = rect.height - dimsRef.current.vh;
+      if (scrollable <= 0) return;
+      targetRef.current = Math.max(0, Math.min(1, -rect.top / scrollable));
+    };
+
+    const onResize = () => {
+      measure();
+      updateFromScroll();
+    };
+
+    onResize();
 
     const tick = () => {
       const diff = targetRef.current - shownRef.current;
       if (Math.abs(diff) > 0.0003) {
-        shownRef.current += diff * 0.06;
+        shownRef.current += diff * 0.08;
       } else {
         shownRef.current = targetRef.current;
       }
@@ -135,100 +156,15 @@ export default function ScrollExpandHero() {
     };
     raf = requestAnimationFrame(tick);
 
-    const rectOf = () => sectionRef.current?.getBoundingClientRect();
-
-    const engage = (rectTop: number) => {
-      engagedRef.current = true;
-      snapYRef.current = window.scrollY + rectTop;
-      window.scrollTo(0, snapYRef.current);
-    };
-
-    const handleDelta = (delta: number, amount: number): boolean => {
-      const rect = rectOf();
-      if (!rect) return false;
-      const vh = dimsRef.current.vh;
-
-      if (engagedRef.current) {
-        const next = targetRef.current + amount;
-        if (next >= 1 && delta > 0) {
-          targetRef.current = 1;
-          engagedRef.current = false;
-        } else if (next <= 0 && delta < 0) {
-          targetRef.current = 0;
-          engagedRef.current = false;
-        } else {
-          targetRef.current = Math.max(0, Math.min(1, next));
-        }
-        return true;
-      }
-
-      if (delta > 0 && targetRef.current < 1) {
-        if (rect.top - delta <= 0 && rect.top > -vh * 0.4) {
-          engage(rect.top);
-          targetRef.current = Math.min(1, targetRef.current + amount);
-          return true;
-        }
-      } else if (delta < 0 && targetRef.current > 0) {
-        if (rect.top - delta >= 0 && rect.top <= vh * 0.5) {
-          engage(rect.top);
-          targetRef.current = Math.max(0, targetRef.current + amount);
-          return true;
-        }
-      }
-      return false;
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      if (handleDelta(e.deltaY, e.deltaY * 0.00028)) e.preventDefault();
-    };
-
-    const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length) touchYRef.current = e.touches[0].clientY;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchYRef.current === null || !e.touches.length) return;
-      const y = e.touches[0].clientY;
-      const dy = touchYRef.current - y;
-      const amount = dy * (dy > 0 ? 0.0016 : 0.0022);
-      if (handleDelta(dy, amount)) e.preventDefault();
-      touchYRef.current = y;
-    };
-
-    const onTouchEnd = () => {
-      touchYRef.current = null;
-    };
-
-    const onScroll = () => {
-      const rect = rectOf();
-      if (!rect) return;
-      if (engagedRef.current) {
-        if (Math.abs(window.scrollY - snapYRef.current) > 2) {
-          window.scrollTo(0, snapYRef.current);
-        }
-        return;
-      }
-      if (rect.bottom <= 0 && targetRef.current < 1) targetRef.current = 1;
-      if (rect.top >= dimsRef.current.vh && targetRef.current > 0) targetRef.current = 0;
-    };
-
-    window.addEventListener("resize", measure, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", updateFromScroll);
     };
-  }, []);
+  }, [isDesktop]);
 
   const switchMode = (next: MediaMode) => {
     if (next === mode) return;
@@ -236,10 +172,11 @@ export default function ScrollExpandHero() {
     targetRef.current = 0;
     shownRef.current = 0;
     lastDrawnRef.current = -1;
-    engagedRef.current = false;
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (rect) window.scrollTo(0, window.scrollY + rect.top);
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (rect) window.scrollTo({ top: window.scrollY + rect.top, behavior: "smooth" });
   };
+
+  if (!isDesktop) return null;
 
   const cfg = MODES[mode];
 
@@ -252,10 +189,9 @@ export default function ScrollExpandHero() {
   };
 
   return (
-    <div className="w-full overflow-x-clip bg-[#0a0a0a]">
+    <div ref={containerRef} className="relative w-full h-[240vh] bg-[#0a0a0a]">
       <section
-        ref={sectionRef}
-        className="relative w-full h-[100dvh] overflow-hidden bg-[#0a0a0a]"
+        className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#0a0a0a]"
         style={{ contain: "layout style paint" }}
       >
         {/* Video / Image switch */}

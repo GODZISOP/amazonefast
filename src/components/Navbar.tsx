@@ -415,7 +415,9 @@ export default function Navbar() {
           height: isMobileMenuOpen ? 'calc(100vh - 88px)' : 0, 
           opacity: isMobileMenuOpen ? 1 : 0 
         }}
-        className="absolute top-full left-0 w-full overflow-hidden bg-[#0a0a0a]/98 backdrop-blur-3xl border-t border-white/5 lg:hidden flex flex-col"
+        className={`absolute top-full left-0 w-full overflow-hidden bg-[#0a0a0a]/98 backdrop-blur-3xl border-t border-white/5 lg:hidden flex flex-col ${
+          isMobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
       >
         <div className="flex flex-col p-6 gap-6 mt-2 overflow-y-auto max-h-[calc(100vh-200px)]">
           {[

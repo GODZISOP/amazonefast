@@ -66,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full antialiased font-sans"
+      className="antialiased font-sans"
     >
       <head>
         {/* Google Analytics (gtag.js) */}

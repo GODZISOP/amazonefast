@@ -77,7 +77,7 @@ export default function AboutPage() {
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12 relative z-10">
 
         {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-20">
+        <div className="flex flex-col items-center text-center mb-10 md:mb-20">
           <div className="hero-pill inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
             <AnimatedText
               text="Who We Are"
@@ -115,12 +115,12 @@ export default function AboutPage() {
 
         </div>
 
-        {/* Scroll-expand animation right after the first section */}
-        <div className="mt-8 sm:mt-16">
+        {/* Scroll-expand animation right after the first section (desktop only) */}
+        <div className="hidden md:block mt-16">
           <ScrollExpandHero />
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 relative z-10 pt-24">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 relative z-10 pt-8 md:pt-24">
 
         {/* Editorial Team Section */}
         <div className="relative w-full max-w-[1200px] mx-auto mb-32 pt-10">
