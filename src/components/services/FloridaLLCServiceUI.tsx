@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { 
   ArrowUpRight, 
@@ -101,64 +102,78 @@ export default function FloridaLLCServiceUI({ data }: FloridaLLCServiceUIProps) 
   ];
 
   return (
-    <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pt-28 pb-24 border-t border-white/5">
+    <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24 border-t border-white/5">
       
-      {/* Background ambient glow matching theme */}
-      <div 
-        className="absolute top-10 right-10 w-[700px] h-[550px] rounded-full blur-[150px] pointer-events-none opacity-40"
-        style={{ background: "radial-gradient(circle, rgba(255,107,53,0.18) 0%, rgba(10,4,0,0) 70%)" }}
-      />
-
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 mb-6">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span>/</span>
-          <Link href="/services/llc-formation" className="hover:text-[#ff6b35] transition">LLC Formation</Link>
-          <span>/</span>
-          <span className="text-[#ff6b35] font-semibold">Florida LLC</span>
+      {/* FIRST HERO SECTION WITH FLORIDA LLC STUDIO LAPTOP BACKGROUND */}
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        {/* Background Laptop Image */}
+        <div className="absolute inset-x-0 top-12 sm:top-16 bottom-0 z-0">
+          <Image
+            src="/florida-llc-laptop.jpg"
+            alt="Florida LLC Formation"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-[#0a0400]" />
         </div>
 
-        {/* Split Hero Section (Distinct from Wyoming) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4 pb-16 lg:pb-24">
-          
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/30 text-[#ff6b35] text-xs font-semibold mb-6">
-              <Sun className="w-3.5 h-3.5 text-[#ff6b35]" />
-              <span>Gateway for E-Commerce & East Coast Amazon FBA</span>
+        {/* Top Breadcrumb */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/75 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <Link href="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link href="/services/llc-formation" className="hover:text-[#ff6b35] transition">LLC Formation</Link>
+            <span>/</span>
+            <span className="text-[#ff6b35] font-semibold">Florida LLC</span>
+          </div>
+        </div>
+
+        {/* Bottom Left & Right Text (No center box — keeps laptop screen 100% visible) */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            
+            {/* Left Side: Badge + Heading */}
+            <div className="max-w-md space-y-3 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#ff6b35]/40 text-[#ff6b35] text-xs font-semibold">
+                <Sun className="w-3.5 h-3.5 text-[#ff6b35]" />
+                <span>East Coast E-Commerce & Amazon FBA Hub</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                Florida LLC <br />
+                <span className="text-[#ff6b35]">Formation Service</span>
+              </h1>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6 break-words">
-              Florida LLC <br />
-              <span className="text-[#ff6b35]">
-                Formation Service
-              </span>
-            </h1>
+            {/* Right Side: Easy Wording + CTA Button */}
+            <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
+              <p className="text-white/90 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+                Launch your Florida LLC with direct Sunbiz electronic filing, 0% personal state income tax, and prime East Coast Amazon FBA logistics access.
+              </p>
 
-            <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-              Launch your commercial presence in the nation’s top trade state for just <span className="font-instrument italic text-[#ff6b35] font-bold text-2xl">$500 all-inclusive</span>. Zero personal state income tax, direct Sunbiz electronic processing, and unmatched logistics access.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
               <Link
                 href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded-xl bg-[#ff6b35] hover:bg-[#ff824d] text-black font-bold text-sm sm:text-base flex items-center gap-2 transition-all shadow-[0_0_25px_rgba(255,107,53,0.35)] hover:scale-105"
+                className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition hover:scale-105"
               >
-                Start Florida LLC ($500)
+                <span>Start Florida LLC</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </Link>
-              <div className="text-xs text-white/50 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Includes $125 State Filing Fee</span>
-              </div>
             </div>
-          </div>
 
-          {/* Right Live Status Card */}
-          <div className="lg:col-span-5 bg-[#120703]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 relative z-10 pt-16">
+        <div className="pb-16">
+
+          {/* Live Status Card */}
+          <div className="max-w-xl mx-auto bg-[#120703]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
             <div className="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
               <div className="flex items-center gap-2.5">
                 <Building2 className="w-5 h-5 text-[#ff6b35]" />

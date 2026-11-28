@@ -5,7 +5,6 @@ import Link from "next/link";
 import { 
   ArrowUpRight, 
   CheckCircle2, 
-  Sparkles, 
   CreditCard, 
   ShieldCheck, 
   Zap, 
@@ -159,9 +158,9 @@ const serviceDetails: Record<string, any> = {
     ]
   },
   "amazon-ppc-advertising": {
-    title: "Amazon PPC Advertising",
-    tagline: "Run Profitable Ads & Increase Sales",
-    description: "Amazon PPC Advertising means setting up, running, and improving ads on Amazon to reach real buyers, grow your sales, and keep daily costs under control.",
+    title: "Amazon Advertising Management",
+    tagline: "Grow Your Amazon Sales with Ads",
+    description: "We create and manage Amazon ads to help more customers find your products. From choosing the right keywords to managing your ad budget, we work to improve your ads and get better results.",
     image: "/srv_amazon_ppc_new.png",
     benefits: [
       "Keyword Research",
@@ -173,9 +172,9 @@ const serviceDetails: Record<string, any> = {
     ]
   },
   "product-hunting": {
-    title: "Product Hunting & Sourcing",
-    tagline: "Find Winning Products & Reliable Suppliers",
-    description: "Product Hunting & Sourcing means finding suitable products to sell and reliable suppliers to buy them from.",
+    title: "Amazon Product Research & Sourcing",
+    tagline: "Find the Right Products for Your Amazon Business",
+    description: "We help you find products with good sales potential and reliable suppliers. From checking competition and calculating profit to finding manufacturers and comparing prices, we handle the research for you.",
     image: "/srv_product_hunting_v2_1791215473466.jpg",
     benefits: [
       "Product Research",
@@ -200,9 +199,9 @@ const serviceDetails: Record<string, any> = {
     ]
   },
   "a-content-ebc": {
-    title: "A+ Content & EBC",
-    tagline: "Boost Conversions with Premium Listing Designs",
-    description: "Amazon A+ Content & EBC means adding professional images and detailed information to your product page to help customers understand your product. EBC (Enhanced Brand Content) is the former name for A+ Content.",
+    title: "Amazon A+ Content Design",
+    tagline: "Make Your Amazon Product Page Look Better",
+    description: "A+ Content helps you show your products with professional images, clear descriptions, and attractive designs. It helps customers understand your products and make buying decisions.",
     image: "/srv_a_plus_content_new.jpg",
     benefits: [
       "Product Images",
@@ -374,28 +373,28 @@ const serviceDetails: Record<string, any> = {
 // Simple, human-friendly descriptions for service benefits (zero corporate fluff)
 const benefitDescriptions: Record<string, string> = {
   // A+ Content & EBC
-  "Product Images": "Design clear, attractive product visuals.",
-  "Product Descriptions": "Explain features and benefits in simple words.",
-  "Brand Story": "Introduce your brand to customers.",
-  "Comparison Charts": "Compare your products to help shoppers choose.",
-  "Page Design": "Arrange images and text professionally.",
-  "Upload & Setup": "Add the content to your Amazon listings.",
+  "Product Images": "Professional images that highlight your product's best features.",
+  "Product Descriptions": "Clear content that explains why customers should choose your product.",
+  "Brand Story": "A simple and attractive introduction to your brand.",
+  "Comparison Charts": "Easy-to-understand charts to show the differences between your products.",
+  "Page Design": "We arrange images and text to create a clean and professional product page.",
+  "Upload & Setup": "We add your A+ Content to your Amazon product listing.",
 
   // PPC Advertising
-  "Keyword Research": "Find the words people use to search for your products.",
-  "Ad Setup": "Create and run your ads on Amazon.",
-  "Budget Management": "Set how much to spend on ads each day.",
-  "Ad Optimization": "Improve ads to help bring more sales.",
-  "Reduce Wasted Spending": "Stop ads from showing for searches that don’t bring sales.",
-  "Performance Reports": "Show your ad spending, clicks, and sales.",
+  "Keyword Research": "We find relevant keywords that help customers discover your products.",
+  "Ad Setup": "We create and launch advertising campaigns on Amazon.",
+  "Budget Management": "We manage your ad spending and set daily budgets.",
+  "Ad Optimization": "We improve your campaigns by adjusting bids, keywords, and targeting.",
+  "Reduce Wasted Spending": "We identify keywords and ads that use your budget without bringing good results.",
+  "Performance Reports": "We provide reports showing your ad spending, clicks, sales, and campaign performance.",
 
   // Product Hunting & Sourcing
-  "Product Research": "Find products with good sales potential.",
-  "Competition Check": "See how many sellers offer similar products.",
-  "Profit Calculation": "Estimate profit after product costs and Amazon fees.",
-  "Supplier Research": "Find reliable brands, wholesalers, or manufacturers.",
-  "Price Negotiation": "Discuss better prices and buying terms.",
-  "Sample & Quality Checks": "Check samples before placing a bulk order.",
+  "Product Research": "We find products with good demand and sales potential.",
+  "Competition Check": "We check similar products, sellers, prices, and customer demand.",
+  "Profit Calculation": "We estimate product costs, Amazon fees, and potential profit.",
+  "Supplier Research": "We find reliable manufacturers, wholesalers, and suppliers.",
+  "Price Negotiation": "We help you compare prices and discuss better buying terms with suppliers.",
+  "Sample & Quality Checks": "We help arrange product samples and check their quality before bulk ordering.",
 
   // Listing SEO
   "Comprehensive Keyword Research": "Find high-search keywords that real customers actually type on Amazon.",
@@ -518,7 +517,7 @@ function getBenefitIcon(benefit: string): React.ComponentType<{ size?: number; c
   if (bLower.includes("privacy") || bLower.includes("anonymity") || bLower.includes("secure")) return Lock;
   if (bLower.includes("support") || bLower.includes("communication") || bLower.includes("team")) return Users;
 
-  return Sparkles;
+  return CheckCircle2;
 }
 
 // Dynamic Metadata for Service Pages
@@ -642,6 +641,125 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
 
   const whatsappMessage = `Hello Amazon Fast! I am interested in the ${data.title} service.`;
 
+  // Distinct spotlight + diagonal ribbon + copy configuration for each Private Label dropdown service
+  const plHeroConfig: Record<string, {
+    bg: string;
+    breadcrumbLabel: string;
+    kicker: string;
+    heroHeadline: string;
+    ctaLabel: string;
+    ribbon1: string;
+    ribbon2: string;
+    angle1: string;
+    angle2: string;
+    processSteps: { title: string; desc: string }[];
+    includedSubtitle: string;
+    planBadge: string;
+    planHeading: string;
+    planDesc: string;
+    planIncludes?: string[];
+  }> = {
+    "a-content-ebc": {
+      bg: "/pl-aplus-spotlight.jpg?v=3",
+      breadcrumbLabel: "A+ Content Design",
+      kicker: "PRIVATE LABEL • PRODUCT LISTING DESIGN",
+      heroHeadline: "Make Your Amazon Product Page Look Better",
+      ctaLabel: "GET STARTED",
+      ribbon1: "A+ CONTENT  •  PRODUCT IMAGES  •  BRAND STORY  •  COMPARISON CHARTS  •  PRODUCT PAGE DESIGN  •  ",
+      ribbon2: "PROFESSIONAL IMAGES  •  BETTER PRODUCT DESCRIPTIONS  •  AMAZON BRAND DESIGN  •  ",
+      angle1: "-rotate-[11deg]",
+      angle2: "rotate-[9deg]",
+      processSteps: [
+        { title: "Step 01 – Product Images", desc: "We create attractive product images to show your product clearly." },
+        { title: "Step 02 – Product Descriptions", desc: "We write simple and clear descriptions to explain your product's features and benefits." },
+        { title: "Step 03 – Brand Story", desc: "We create a brand story to introduce your business and connect with customers." },
+        { title: "Step 04 – Comparison Charts", desc: "We create comparison charts to help customers compare your products." },
+      ],
+      includedSubtitle: "Everything you need to make your Amazon product listing look professional and attractive.",
+      planBadge: "Professional A+ Content Design",
+      planHeading: "Custom Design for Your Brand",
+      planDesc: "Get a complete A+ Content design made for your products and brand. We focus on clean layouts, attractive images, and clear information to make your Amazon listing stand out.",
+      planIncludes: [
+        "Product Images",
+        "Product Descriptions",
+        "Brand Story",
+        "Comparison Charts",
+        "Professional Page Design",
+        "Upload & Setup",
+      ],
+    },
+    "amazon-ppc-advertising": {
+      bg: "/pl-ppc-spotlight.jpg?v=3",
+      breadcrumbLabel: "Amazon Advertising",
+      kicker: "PRIVATE LABEL • AMAZON ADVERTISING",
+      heroHeadline: "Grow Your Amazon Sales with Ads",
+      ctaLabel: "START YOUR AMAZON ADS",
+      ribbon1: "AMAZON ADS  •  KEYWORD RESEARCH  •  MORE PRODUCT VISIBILITY  •  BETTER AD RESULTS  •  ",
+      ribbon2: "SPONSORED PRODUCTS  •  SPONSORED BRANDS  •  DAILY AD MANAGEMENT  •  PERFORMANCE REPORTS  •  ",
+      angle1: "-rotate-[9deg]",
+      angle2: "rotate-[12deg]",
+      processSteps: [
+        { title: "Step 01 – Keyword Research", desc: "Find the words customers use when searching for products like yours." },
+        { title: "Step 02 – Ad Setup", desc: "Create and launch Amazon ad campaigns for your products." },
+        { title: "Step 03 – Budget Management", desc: "Manage your daily ad budget and control advertising costs." },
+        { title: "Step 04 – Ad Optimization", desc: "Review and improve your campaigns to get better results." },
+      ],
+      includedSubtitle: "Everything you need to run and manage your Amazon advertising campaigns.",
+      planBadge: "Professional Amazon Ads Management",
+      planHeading: "A Custom Advertising Plan for Your Business",
+      planDesc: "Get complete Amazon advertising support to help your products reach more customers. We manage your campaigns, monitor performance, and make improvements to help grow your business.",
+      planIncludes: [
+        "Keyword Research",
+        "Amazon Ad Setup",
+        "Budget Management",
+        "Campaign Optimization",
+        "Wasted Spend Control",
+        "Performance Reports",
+      ],
+    },
+    "product-hunting": {
+      bg: "/pl-hunting-spotlight.jpg?v=3",
+      breadcrumbLabel: "Product Research & Sourcing",
+      kicker: "PRIVATE LABEL • PRODUCT RESEARCH & SOURCING",
+      heroHeadline: "Find the Right Products for Your Amazon Business",
+      ctaLabel: "FIND THE RIGHT PRODUCTS",
+      ribbon1: "PRODUCT RESEARCH  •  MARKET CHECK  •  PROFIT CALCULATION  •  PRODUCT SOURCING  •  ",
+      ribbon2: "TRUSTED SUPPLIERS  •  PRICE NEGOTIATION  •  PRODUCT SAMPLES  •  QUALITY CHECKS  •  ",
+      angle1: "-rotate-[12deg]",
+      angle2: "rotate-[10deg]",
+      processSteps: [
+        { title: "Step 01 – Product Research", desc: "Find products that customers want to buy and have good sales potential." },
+        { title: "Step 02 – Competition Check", desc: "Check other sellers, product prices, and market demand before choosing a product." },
+        { title: "Step 03 – Profit Calculation", desc: "Estimate your costs, Amazon fees, and possible profit before investing." },
+        { title: "Step 04 – Supplier Research", desc: "Find trusted manufacturers, wholesalers, and suppliers for your products." },
+      ],
+      includedSubtitle: "Simple steps to help you choose the right products and suppliers for your Amazon business.",
+      planBadge: "Professional Product Research & Sourcing",
+      planHeading: "A Complete Plan for Your Business",
+      planDesc: "Get professional product research and sourcing support to make better business decisions. We help you find suitable products, compare suppliers, and understand the costs before you invest.",
+    },
+  };
+
+  const heroTheme = plHeroConfig[params.slug] || {
+    bg: data.image,
+    breadcrumbLabel: data.title,
+    kicker: cleanTagline.toUpperCase(),
+    heroHeadline: data.title,
+    ctaLabel: "GET STARTED NOW",
+    ribbon1: `${data.title.toUpperCase()}  •  AMAZON FAST SERVICES  •  COMPLETE SUPPORT  •  `,
+    ribbon2: `${cleanTagline.toUpperCase()}  •  VERIFIED EXPERTS  •  FAST SETUP  •  `,
+    angle1: "-rotate-[10deg]",
+    angle2: "rotate-[10deg]",
+    processSteps: data.benefits.slice(0, 4).map((b: string, i: number) => ({
+      title: `Step 0${i + 1} – ${b}`,
+      desc: getBenefitDesc(b, data.title),
+    })),
+    includedSubtitle: "Clear, simple steps to make your Amazon business look professional and bring in more sales.",
+    planBadge: data.title,
+    planHeading: "Custom Plan for Your Brand",
+    planDesc: "Get complete step-by-step setup and dedicated support tailored for your Amazon business.",
+  };
+
   return (
     <div className="relative font-sans bg-[#0a0a0a] text-white pt-32 pb-24 min-h-screen overflow-x-hidden selection:bg-[#ff6b35]/30">
       
@@ -662,13 +780,12 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
           
           <div className="inline-flex px-5 py-2 rounded-full bg-gradient-to-r from-[#ff6b35]/20 to-transparent border border-[#ff6b35]/30 backdrop-blur-sm shadow-[0_0_15px_rgba(255,107,53,0.1)] mb-8">
             <span className="text-[#ff6b35] text-sm font-bold tracking-widest uppercase flex items-center gap-2">
-              <Sparkles size={14} />
-              {cleanTagline}
+              {heroTheme.kicker}
             </span>
           </div>
           
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-extrabold tracking-tighter text-white leading-[1.1] mb-6 break-words">
-            {data.title}
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-white leading-[1.1] mb-6 break-words">
+            {heroTheme.heroHeadline}
           </h1>
           
           <p className="text-white/60 text-base sm:text-lg md:text-xl leading-relaxed font-light max-w-2xl mx-auto mb-10">
@@ -682,14 +799,14 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
               rel="noopener noreferrer" 
               className="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-[#ff6b35] to-[#f44b0e] text-white rounded-full font-bold text-base transition-all shadow-[0_5px_20px_rgba(255,107,53,0.3)] hover:shadow-[0_10px_30px_rgba(255,107,53,0.5)] hover:-translate-y-1 flex items-center justify-center gap-2"
             >
-              Get Started Now
+              {heroTheme.ctaLabel}
               <ArrowUpRight size={18} />
             </Link>
           </div>
         </div>
 
         {/* Hero Showcase Image */}
-        <div className="relative w-full max-w-6xl mx-auto aspect-[16/10] md:aspect-video rounded-[24px] md:rounded-[40px] overflow-hidden group shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] mb-20 sm:mb-32 border border-white/10 bg-[#111]">
+        <div className="relative w-full max-w-6xl mx-auto aspect-[16/10] md:aspect-video rounded-[24px] md:rounded-[40px] overflow-hidden group shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] mb-20 sm:mb-28 border border-white/10 bg-[#111]">
           {/* Subtle Overlays for depth */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-20 pointer-events-none opacity-80"></div>
           <div className="absolute inset-0 bg-gradient-to-tr from-[#ff6b35]/20 to-transparent z-20 pointer-events-none mix-blend-overlay opacity-50 group-hover:opacity-100 transition-opacity duration-1000"></div>
@@ -698,9 +815,9 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
             src={data.image}
             alt={data.title}
             fill
+            unoptimized
             className="object-cover object-center transition-transform duration-[2000ms] group-hover:scale-[1.03]"
             priority
-            quality={100}
           />
           
           {/* Floating Trust Banner */}
@@ -720,10 +837,40 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
           </div>
         </div>
 
+        {/* Our Process (Steps 01 – 04) */}
+        <div className="mb-16 sm:mb-24">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">Our Process</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {heroTheme.processSteps.map((stepItem, bIdx) => {
+              const BIcon = getBenefitIcon(data.benefits[bIdx] || stepItem.title);
+              return (
+                <div
+                  key={bIdx}
+                  className="bg-white/[0.03] border border-white/10 hover:border-[#ff6b35]/50 rounded-2xl p-5 flex flex-col gap-3 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#ff6b35]/15 border border-[#ff6b35]/25 flex items-center justify-center text-[#ff6b35]">
+                    <BIcon size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                      {stepItem.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/60 mt-1.5 leading-relaxed">
+                      {stepItem.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Features Bento Grid Section */}
         <div className="mt-16 sm:mt-24 mb-12 sm:mb-16 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-white/70">What&apos;s Included</h2>
-          <p className="text-white/60 text-base sm:text-lg">Clear, simple steps to make your Amazon listings look professional and bring in more sales.</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-white/70">What&apos;s Included?</h2>
+          <p className="text-white/60 text-base sm:text-lg">{heroTheme.includedSubtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -752,49 +899,46 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
 
         {/* Consultation / Quote Card */}
         <div className="mt-20 sm:mt-32 mb-10 flex justify-center">
-          <div className="relative w-full max-w-sm">
+          <div className="relative w-full max-w-md">
             
-            {/* Outer Container mimicking the image */}
             <div className="bg-[#111111] rounded-3xl border border-white/10 shadow-2xl flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1 group">
               
               {/* Top Badge Area */}
-              <div className="bg-gradient-to-r from-[#ff6b35]/20 to-[#ff6b35]/10 py-2.5 flex items-center justify-center gap-1.5 border-b border-[#ff6b35]/20">
-                <Sparkles size={14} className="text-[#ff6b35]" />
-                <span className="text-[#ff6b35] text-xs font-bold tracking-widest uppercase">Most Recommended</span>
+              <div className="bg-gradient-to-r from-[#ff6b35]/20 to-[#ff6b35]/10 py-2.5 px-4 flex items-center justify-center gap-1.5 border-b border-[#ff6b35]/20">
+                <span className="text-[#ff6b35] text-xs font-bold tracking-wider uppercase text-center">{heroTheme.planBadge}</span>
               </div>
 
               {/* Inner Content */}
               <div className="p-6 sm:p-10 flex flex-col">
                 
-                {/* Title */}
-                <h3 className="text-xl font-semibold text-white mb-2">Professional</h3>
-                
                 {/* Plan Indicator */}
                 <div className="flex flex-col mb-4">
-                  <span className="text-3xl font-black text-white leading-tight tracking-tight">Custom Plan</span>
-                  <span className="text-[#ff6b35] text-xs font-semibold mt-1">Tailored for your business</span>
+                  <span className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">{heroTheme.planHeading}</span>
                 </div>
                 
                 {/* Description */}
-                <p className="text-white/50 text-sm leading-relaxed mb-6">
-                  Perfect for sellers that need speed, structure, and a premium setup for success.
+                <p className="text-white/65 text-sm leading-relaxed mb-6">
+                  {heroTheme.planDesc}
                 </p>
                 
                 {/* Contact for Quote Button */}
                 <Link 
-                  href={`https://wa.me/923142573033?text=${encodeURIComponent(`Hi AmazonFast, I would like to get a quote and details for the ${data.title} service.`)}`} 
+                  href={`https://wa.me/923142573033?text=${encodeURIComponent(`Hi AmazonFast, I would like to get a free quote for ${data.title}.`)}`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="w-full py-4 bg-[#ff6b35] hover:bg-[#e55a2b] text-white rounded-full font-bold text-sm transition-all shadow-[0_5px_15px_rgba(255,107,53,0.2)] hover:shadow-[0_10px_30px_rgba(255,107,53,0.4)] flex items-center justify-center gap-2 mb-8 relative overflow-hidden"
                 >
-                  {/* Button highlight effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-                  Get Quote on WhatsApp
+                  Get a Free Quote on WhatsApp
                 </Link>
 
+                <span className="text-xs font-bold uppercase tracking-wider text-white/50 block mb-3.5">
+                  Our Services Include
+                </span>
+
                 {/* Features List */}
-                <div className="flex flex-col gap-3.5">
-                  {data.benefits.map((benefit: string, idx: number) => (
+                <div className="flex flex-col gap-3">
+                  {(heroTheme.planIncludes || data.benefits).map((benefit: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-3">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-[#ff6b35]/70 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"/></svg>
                       <span className="text-white/80 text-sm font-medium">{benefit}</span>

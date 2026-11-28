@@ -49,12 +49,12 @@ export default function AnimatedGraphSection() {
               variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
               className="font-bold text-white inline-flex items-center gap-1.5 mr-1"
             >
-              <span>Amazon Fast Service</span>
+              <span>AmazonFast</span>
               <span className="inline-flex items-center justify-center align-middle w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#ff6b35] text-black shadow-[0_0_15px_rgba(255,107,53,0.6)] ml-1">
                 <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
               </span>
             </motion.span>
-            {"is a dedicated Amazon Wholesale FBA management partner built to launch, manage, and grow your USA wholesale store.".split(" ").map((word, i) => (
+            {"helps you start and grow your USA Amazon Wholesale business with ease.".split(" ").map((word, i) => (
               <motion.span
                 key={`p1-${i}`}
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35 } } }}
@@ -63,7 +63,7 @@ export default function AnimatedGraphSection() {
                 {word}
               </motion.span>
             ))}
-            {"From direct brand approvals, genuine stock buying, and FBA prep shipments to US LLC and bank account setup, we handle all the daily work so your wholesale business earns steady profit.".split(" ").map((word, i) => (
+            {"From Amazon account setup and brand approvals to product sourcing, inventory purchasing, and FBA shipments, our team takes care of everything you need to run your wholesale store successfully.".split(" ").map((word, i) => (
               <motion.span
                 key={`p2-${i}`}
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35 } } }}
@@ -200,24 +200,31 @@ export default function AnimatedGraphSection() {
                 className="text-lg sm:text-xl font-light text-white leading-snug flex flex-wrap gap-x-1.5 items-baseline"
               >
                 {[
-                  { text: "“One", highlight: "orange" },
-                  { text: "team", highlight: "orange" },
-                  { text: "handles", highlight: false },
+                  { text: "“AmazonFast", highlight: false },
+                  { text: "manages", highlight: false },
                   { text: "our", highlight: false },
-                  { text: "wholesale", highlight: false },
+                  { text: "product", highlight: false },
+                  { text: "sourcing,", highlight: false },
                   { text: "brand", highlight: false },
                   { text: "approvals,", highlight: false },
-                  { text: "stock", highlight: false },
-                  { text: "buying,", highlight: false },
                   { text: "and", highlight: false },
+                  { text: "FBA", highlight: false },
                   { text: "shipments,", highlight: false },
-                  { text: "keeping", highlight: false },
-                  { text: "our", highlight: false },
-                  { text: "Amazon", highlight: false },
-                  { text: "store", highlight: false },
-                  { text: "safe", highlight: "white-italic" },
+                  { text: "making", highlight: false },
+                  { text: "it", highlight: false },
+                  { text: "easy", highlight: false },
+                  { text: "for", highlight: false },
+                  { text: "us", highlight: false },
+                  { text: "to", highlight: false },
+                  { text: "run", highlight: false },
                   { text: "and", highlight: false },
-                  { text: "profitable.”", highlight: "white-italic" },
+                  { text: "grow", highlight: false },
+                  { text: "our", highlight: false },
+                  { text: "Amazon", highlight: "orange" },
+                  { text: "Wholesale", highlight: "orange" },
+                  { text: "business", highlight: false },
+                  { text: "with", highlight: "white-italic" },
+                  { text: "confidence.”", highlight: "white-italic" },
                 ].map((item, idx) => (
                   <motion.span
                     key={idx}
@@ -393,7 +400,7 @@ export default function AnimatedGraphSection() {
             variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0, transition: { duration: 0.35 } } }}
             className="text-white/40 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#ff6b35]" /> Core Scaling Solutions:
+            Core Scaling Solutions:
           </motion.span>
 
           <motion.div 

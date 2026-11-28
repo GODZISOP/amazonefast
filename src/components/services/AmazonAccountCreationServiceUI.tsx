@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { 
   ArrowUpRight, 
@@ -25,167 +26,191 @@ interface AmazonAccountCreationServiceUIProps {
 
 export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCreationServiceUIProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const whatsappMessage = "Hi AmazonFast, I want to create and verify my Amazon Seller Central account.";
+  const whatsappMessage = "Hi AmazonFast, I want help creating my Amazon Seller Account.";
 
   const requiredDocuments = [
     {
       num: "01",
       icon: Mail,
-      title: "Dedicated Gmail & Password",
-      badge: "Account Security",
-      desc: "A completely fresh, clean Google/Gmail address that has never been linked to any existing Amazon buyer or seller account."
+      title: "A New Gmail Account",
+      badge: "Account Email",
+      desc: "A separate email address that you can use for your Amazon Seller Account. It should not be connected to another Amazon seller account."
     },
     {
       num: "02",
       icon: FileText,
-      title: "Bank Account Statement",
-      badge: "Financial Proof",
-      desc: "Official bank statement (Digital bank like Wise/Payoneer or local bank) in PDF format, dated within the last 90 days, with exact matching legal name and residential address."
+      title: "Recent Bank Statement",
+      badge: "Bank Statement",
+      desc: "A bank statement from Wise, Payoneer, or your local bank. It should be recent and show your full name and address clearly."
     },
     {
       num: "03",
       icon: ShieldCheck,
-      title: "Government Identity Proof",
-      badge: "Identity Verification",
-      desc: "• Pakistan: CNIC (Smart ID) or Passport\n• India: Aadhaar Card or Passport\n• Other Countries: National Identity Card or Passport\n(High-resolution color scan with all 4 corners visible and min. 6 months validity)."
+      title: "Valid ID or Passport",
+      badge: "Identity Documents",
+      desc: "You need a clear copy of your government-issued identity document.\n• Pakistan: CNIC or Passport\n• India: Aadhaar Card or Passport\n• Other Countries: National ID or Passport\nMake sure all details are clear and easy to read."
     },
     {
       num: "04",
       icon: Building,
-      title: "Official Utility Bill",
-      badge: "Address Verification",
-      desc: "Electricity, piped gas, water, or landline internet bill matching your exact legal name and residential address to pass Amazon Section 3 and automated utility bill verification."
+      title: "Utility Bill",
+      badge: "Address Proof",
+      desc: "An electricity, gas, water, or internet bill showing your name and home address. Your details should match your account information."
     },
     {
       num: "05",
       icon: CreditCard,
-      title: "International Credit / Debit Card",
-      badge: "Charge Method",
-      desc: "An active Visa or Mastercard enabled for international online e-commerce transactions for the Amazon monthly seller subscription fee."
+      title: "Visa or Mastercard",
+      badge: "Payment Method",
+      desc: "An active debit or credit card that supports international online payments. This card is used for Amazon seller account fees."
     }
   ];
 
   const supportedCountries = [
-    { name: "Pakistan", flag: "🇵🇰", marketplace: "CNIC / Smart Card & Passport", popular: true },
-    { name: "India", flag: "🇮🇳", marketplace: "Aadhaar Card & Passport", popular: true },
-    { name: "Other Countries", flag: "🌍", marketplace: "National Identity Card / Passport", popular: true },
-    { name: "United States (USA)", flag: "🇺🇸", marketplace: "State ID / Driver's License / Passport", popular: true },
-    { name: "United Kingdom (UK)", flag: "🇬🇧", marketplace: "National ID / Passport", popular: true },
-    { name: "Dubai / UAE", flag: "🇦🇪", marketplace: "Emirates ID / Passport", popular: true },
-    { name: "Saudi Arabia (KSA)", flag: "🇸🇦", marketplace: "Iqama / National ID / Passport", popular: true },
-    { name: "Canada", flag: "🇨🇦", marketplace: "Amazon.ca (North America)", popular: false },
-    { name: "Qatar & Oman", flag: "🇶🇦", marketplace: "Amazon Gulf Network", popular: false }
+    { name: "Pakistan", flag: "🇵🇰", marketplace: "CNIC or Passport", popular: true },
+    { name: "India", flag: "🇮🇳", marketplace: "Aadhaar Card or Passport", popular: true },
+    { name: "United States", flag: "🇺🇸", marketplace: "State ID, Driving License, or Passport", popular: true },
+    { name: "United Kingdom", flag: "🇬🇧", marketplace: "Valid ID or Passport", popular: true },
+    { name: "United Arab Emirates", flag: "🇦🇪", marketplace: "Emirates ID or Passport", popular: true },
+    { name: "Saudi Arabia", flag: "🇸🇦", marketplace: "Iqama, National ID, or Passport", popular: true },
+    { name: "Canada", flag: "🇨🇦", marketplace: "Government ID or Passport", popular: false },
+    { name: "Qatar & Oman", flag: "🇶🇦", marketplace: "National ID or Passport", popular: false },
+    { name: "Other Countries", flag: "🌍", marketplace: "Valid Government ID or Passport", popular: true }
   ];
 
   const processSteps = [
     {
       step: "01",
-      title: "Document Pre-Audit & Vetting",
-      desc: "Our legal and account specialists inspect your ID (CNIC/Aadhaar/National ID), bank statement, and utility bill to ensure 100% character-by-character address and name matching before submission."
+      title: "Document Checking",
+      desc: "We review your ID, bank statement, and utility bill to check that your details are clear and match."
     },
     {
       step: "02",
-      title: "Charge & Deposit Method Setup",
-      desc: "We configure your payout receiving account (Wise, Payoneer, or US bank) and verify your international card compatibility for uninterrupted billing."
+      title: "Bank & Payment Setup",
+      desc: "We help you prepare your bank account and payment card for Amazon account registration."
     },
     {
       step: "03",
-      title: "Seller Central Filing & Tax Interview",
-      desc: "We guide your application submission and complete the mandatory US W-8BEN (non-resident) or relevant regional tax interview accurately."
+      title: "Account Registration",
+      desc: "We guide you through the Amazon Seller Central registration process and help complete the required tax information."
     },
     {
       step: "04",
-      title: "Identity Clearance & Active Account Handover",
-      desc: "We assist through automated identity checks and live video verification until your Seller Central account is 100% active with green health status."
+      title: "Verification Support",
+      desc: "We guide you through Amazon's identity checks and video verification process until you receive an account status update."
     }
   ];
 
   const faqs = [
     {
-      q: "Why do so many Amazon accounts get suspended on Day 1?",
-      a: "Most accounts are flagged under Section 3 due to minor discrepancies between the name and address on the bank statement, utility bill, and government ID, or using a previously compromised IP or card. We perform a pre-submission audit to guarantee zero mismatches."
+      q: "Why do Amazon Seller Accounts get rejected?",
+      a: "Amazon may reject applications because of incorrect details, unclear documents, or missing information."
     },
     {
-      q: "Can I open an Amazon US/UK account from Pakistan, India, or other countries?",
-      a: "Yes! Pakistan, India, UAE, Saudi Arabia, and other countries are fully approved by Amazon. For Pakistan: CNIC (Smart ID) or Passport. For India: Aadhaar Card or Passport. For other countries: Official National Identity Card or Passport. We pre-vet all documents with bank statements to ensure 100% approval."
+      q: "Can I create a USA Amazon account from Pakistan or India?",
+      a: "Yes, sellers from supported countries can apply for a USA Amazon Seller Account if they meet Amazon's registration and verification requirements."
     },
     {
-      q: "What if the utility bill is not under my name?",
-      a: "Amazon strictly requires the utility bill to match the seller's registered name and physical address. If your bill is under a landlord or parent's name, we guide you on compliant alternatives such as postpaid internet bills or bank verification documentation."
+      q: "What if my utility bill is not in my name?",
+      a: "You may need another accepted proof of address. Our team can help you understand the available options."
     },
     {
-      q: "Do I need a US LLC to create an Amazon seller account?",
-      a: "No! You can register as an individual seller first. However, if you plan to scale or want to open wholesale accounts, forming a US LLC (Wyoming, Florida, or Texas) gives you enterprise status. We offer both setups."
+      q: "Do I need a US LLC to create an Amazon Seller Account?",
+      a: "Not always. You can apply as an individual or a registered business, depending on your business setup."
     },
     {
-      q: "How long does the verification process take?",
-      a: "Once all vetted documents are submitted, Amazon typically approves the account within 24 to 72 hours following document review or a quick identity video call."
+      q: "How long does Amazon account verification take?",
+      a: "The time can vary depending on your documents and Amazon's verification process."
     }
   ];
 
   return (
-    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pt-28 pb-24">
+    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24">
       
-      {/* Background ambient glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-b from-[#ff6b35]/15 via-[#f97316]/5 to-transparent blur-[160px] pointer-events-none" />
-
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 mb-6">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:text-white transition">Services</Link>
-          <span>/</span>
-          <span className="text-[#ff6b35] font-semibold">Amazon Account Creation</span>
+      {/* FIRST HERO SECTION WITH ACCOUNT CREATION 3D BACKGROUND IMAGE */}
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        {/* Background Image shifted down below navbar so top of ACCOUNT CREATION is completely visible */}
+        <div className="absolute inset-x-0 top-14 sm:top-20 bottom-0 z-0">
+          <Image
+            src="/account-creation-bg.jpg"
+            alt="Amazon Account Creation"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          {/* Smooth top & bottom blend */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/60 via-transparent to-[#080503]" />
         </div>
 
-        {/* Hero Section */}
-        <div className="text-center max-w-4xl mx-auto pt-6 pb-16 sm:pb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/30 text-[#ff6b35] text-xs sm:text-sm font-semibold mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>Guaranteed Non-Resident Identity Verification & Approval</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6 break-words">
-            Amazon Seller Central <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/90 to-[#ff6b35]">
-              Account Creation & Verification
-            </span>
-          </h1>
-
-          <p className="text-white/70 text-base sm:text-lg md:text-xl leading-relaxed mb-8 max-w-2xl mx-auto font-normal">
-            Avoid instant Section 3 suspensions. Professional end-to-end setup for non-resident and international founders with complete document pre-vetting, utility bill alignment, and tax interview clearance.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#ff6b35] hover:bg-[#ff824d] text-black font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,107,53,0.4)] hover:scale-105"
-            >
-              Start Account Setup
-              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-            </Link>
-            <a
-              href="#required-documents"
-              className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/10 transition-colors"
-            >
-              View Document Checklist
-            </a>
+        {/* Top Breadcrumb */}
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/70 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <Link href="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link href="/services" className="hover:text-white transition">Services</Link>
+            <span>/</span>
+            <span className="text-[#ff6b35] font-semibold">Amazon Account Creation</span>
           </div>
         </div>
+
+        {/* Bottom Left & Right Text (No center box — keeps 3D sculpture & ACCOUNT CREATION text 100% visible) */}
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            
+            {/* Left Side: Badge + Heading */}
+            <div className="max-w-md space-y-3 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-xs font-semibold">
+                <span>Verified Amazon Seller Account Setup</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                Amazon Seller Central <br />
+                <span className="text-[#ff6b35]">Account Creation & Verification</span>
+              </h1>
+            </div>
+
+            {/* Right Side: Easy Wording + CTA Buttons */}
+            <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
+              <p className="text-white/85 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+                We create and verify your Amazon Seller account safely from start to finish—checking your ID, utility bill, bank statement, and tax interview so your account gets approved without issues.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition hover:scale-105"
+                >
+                  <span>Start Account Setup</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                </Link>
+                <a
+                  href="#required-documents"
+                  className="px-5 py-3.5 rounded-full bg-black/55 backdrop-blur-md hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/15 transition-colors"
+                >
+                  Document Checklist
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-8 relative z-10 pt-12">
 
         {/* Section 1: Necessary Documents (User Specification) */}
         <div id="required-documents" className="pt-10 pb-20 scroll-mt-24">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Mandatory Checklist</span>
+            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Required Documents</span>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-              Required Documents For Approval
+              Documents Required for Amazon Account Approval
             </h2>
             <p className="text-white/60 text-sm sm:text-base">
-              Every document must be perfectly formatted and pre-audited to avoid automatic rejection by Amazon's verification bots:
+              To create an Amazon Seller Account, you need a few important documents. Our team helps you check and prepare your documents before submitting them to Amazon.
             </p>
           </div>
 
@@ -200,7 +225,7 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="font-instrument italic text-2xl font-bold text-[#ff6b35]">
-                        {doc.num}
+                        {doc.num}.
                       </span>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-white/50 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">
                         {doc.badge}
@@ -222,7 +247,7 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
 
                   <div className="flex items-center gap-1.5 text-xs text-[#ff6b35] font-semibold border-t border-white/10 pt-4">
                     <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
-                    <span>Verified By AmazonFast Team</span>
+                    <span>Checked by AmazonFast Team</span>
                   </div>
                 </div>
               );
@@ -231,20 +256,20 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
             {/* Reassurance Card */}
             <div className="bg-gradient-to-br from-[#1c0c05] to-[#120703] border border-[#ff6b35]/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
               <div>
-                <span className="text-xs uppercase tracking-wider font-bold text-[#ff6b35] block mb-2">Our Guarantee</span>
-                <h3 className="text-xl font-bold text-white mb-3">Pre-Submission Audit</h3>
+                <span className="text-xs uppercase tracking-wider font-bold text-[#ff6b35] block mb-2">Our Support</span>
+                <h3 className="text-xl font-bold text-white mb-3">Free Document Checking</h3>
                 <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-6">
-                  Don't risk submitting unverified documents. Send them to us first on WhatsApp. We inspect character-by-character formatting, bank watermarks, and resolution before anything touches Amazon.
+                  Before submitting your documents to Amazon, let our team check them first. We review your name, address, document quality, and other important details to help avoid common mistakes.
                 </p>
               </div>
 
               <Link
-                href={`https://wa.me/923142573033?text=${encodeURIComponent("Hi AmazonFast, please pre-audit my documents for Amazon Account Creation.")}`}
+                href={`https://wa.me/923142573033?text=${encodeURIComponent("Hi AmazonFast, please check my documents for Amazon Account Creation.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 rounded-xl bg-[#ff6b35] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition hover:bg-[#ff824d]"
               >
-                <span>Free Document Pre-Audit</span>
+                <span>Free Document Check</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -254,12 +279,12 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
         {/* Section 2: Supported Countries & Marketplaces */}
         <div className="py-20 border-t border-white/10">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Global Coverage</span>
+            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Countries We Support</span>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-              Supported Countries & Major Marketplaces
+              Helping Sellers Create Amazon Accounts Worldwide
             </h2>
             <p className="text-white/60 text-sm sm:text-base">
-              We register and verify active seller accounts for founders residing across 10+ countries worldwide:
+              We help sellers from different countries prepare their documents and apply for Amazon Seller Accounts.
             </p>
           </div>
 
@@ -284,20 +309,24 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
               </div>
             ))}
           </div>
+
+          <p className="text-center text-white/45 text-xs sm:text-sm mt-8">
+            Document requirements depend on your country and Amazon&apos;s current verification rules.
+          </p>
         </div>
 
         {/* Section 3: 4-Step Approval Roadmap */}
         <div className="py-20 border-t border-white/10">
           <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Approval Process</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">How We Guarantee Approval</h2>
-            <p className="text-white/60 text-sm">Our structured methodology minimizes rejection risks to nearly zero.</p>
+            <span className="text-xs uppercase tracking-widest text-[#ff6b35] font-bold block mb-2">Our Account Approval Process</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">How We Help You Create Your Amazon Account</h2>
+            <p className="text-white/60 text-sm">Our team guides you through each step to make the account creation process simple and smooth.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((s, idx) => (
               <div key={idx} className="bg-[#120703] border border-white/10 p-6 rounded-2xl relative">
-                <span className="font-instrument italic text-3xl font-bold text-[#ff6b35] block mb-3">{s.step}</span>
+                <span className="font-instrument italic text-3xl font-bold text-[#ff6b35] block mb-3">{s.step}.</span>
                 <h4 className="font-bold text-white text-base mb-2">{s.title}</h4>
                 <p className="text-white/60 text-xs leading-relaxed">{s.desc}</p>
               </div>
@@ -309,33 +338,45 @@ export default function AmazonAccountCreationServiceUI({ data }: AmazonAccountCr
         <div className="py-16 border-t border-white/10">
           <div className="max-w-2xl mx-auto bg-gradient-to-br from-[#170a04] via-[#120703] to-[#170a04] border border-[#ff6b35]/40 rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden shadow-2xl">
             <div className="inline-block px-3.5 py-1 rounded-full bg-[#ff6b35] text-black text-xs font-bold uppercase tracking-wider mb-4">
-              Full-Service Package
+              Amazon Seller Account Creation Service
             </div>
             
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4">
-              Amazon Account Creation & Verification
+              Let Us Help You Set Up Your Amazon Seller Account
             </h2>
 
-            <p className="text-white/70 text-sm sm:text-base max-w-md mx-auto mb-8">
-              Includes comprehensive document pre-screening, Section 3 safeguard, tax interview completion, and live approval support.
+            <p className="text-white/70 text-sm sm:text-base max-w-md mx-auto mb-6">
+              We provide complete support to help you prepare and register your Amazon Seller Account.
             </p>
+
+            <span className="text-xs font-bold uppercase tracking-wider text-white/50 block mb-4">
+              Our Service Includes:
+            </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-8 text-left text-xs sm:text-sm text-white/80">
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
-                <span>Document Pre-Submission Audit</span>
+                <span>Document Checking</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
-                <span>Bank Statement Alignment</span>
+                <span>Bank Statement Review</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
-                <span>W-8BEN / Regional Tax Interview</span>
+                <span>Seller Account Registration</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
-                <span>Video Verification Coaching</span>
+                <span>Tax Information Assistance</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
+                <span>Video Verification Guidance</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#ff6b35] shrink-0 stroke-[3]" />
+                <span>Account Setup Support</span>
               </div>
             </div>
 

@@ -62,7 +62,7 @@ export default function Footer() {
               <Image src="/amazon-fast-logo.png" alt="AmazonFast Logo" width={180} height={50} className="object-contain h-10 w-auto" style={{ filter: "drop-shadow(0 0 10px rgba(255,107,53,0.5))" }} />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-4 max-w-sm">
-              Your partner in scaling Amazon businesses globally with automated PPC, product sourcing, and reinstatement services.
+              AmazonFast helps entrepreneurs start and grow their Amazon businesses. From Wholesale FBA and Private Label to product sourcing, advertising, and complete account management, we provide support at every step.
             </p>
             <div className="flex gap-4 items-center">
               <Link href="https://www.facebook.com/AmazonFastServices" target="_blank" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-[#1877F2] hover:text-white transition"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg></Link>
@@ -73,14 +73,15 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Services */}
-          <div className="col-span-1 lg:col-span-3 flex flex-col gap-4">
+          <div className="col-span-1 lg:col-span-3 flex flex-col gap-3.5">
             <h4 className="text-white font-medium mb-2 opacity-80">Our Services</h4>
-            <Link href="/services/amazon-account-creation" className="text-white/60 hover:text-white transition text-sm">Account Creation</Link>
-            <Link href="/services/amazon-ppc-advertising" className="text-white/60 hover:text-white transition text-sm">PPC Advertising</Link>
-            <Link href="/services/product-hunting" className="text-white/60 hover:text-white transition text-sm">Product Hunting</Link>
+            <Link href="/services/amazon-wholesale-fba" className="text-white/60 hover:text-white transition text-sm">Amazon Wholesale FBA</Link>
+            <Link href="/services/amazon-private-label" className="text-white/60 hover:text-white transition text-sm">Private Label Management</Link>
             <Link href="/services/brand-approvals" className="text-white/60 hover:text-white transition text-sm">Brand Approvals</Link>
+            <Link href="/services/product-hunting" className="text-white/60 hover:text-white transition text-sm">Product Research</Link>
+            <Link href="/services/amazon-ppc-advertising" className="text-white/60 hover:text-white transition text-sm">PPC Advertising</Link>
             <Link href="/services/llc-formation" className="text-white/60 hover:text-white transition text-sm">US LLC Formation</Link>
-            <Link href="/services/payoneer-wallet" className="text-white/60 hover:text-white transition text-sm">Bank Account Creation</Link>
+            <Link href="/services/payoneer-wallet" className="text-white/60 hover:text-white transition text-sm">Bank Account Setup</Link>
           </div>
 
           {/* Column 3: Quick Links & Legal */}
@@ -88,6 +89,7 @@ export default function Footer() {
             <h4 className="text-white font-medium mb-2 opacity-80">Pages & Legal</h4>
             <Link href="/" className="text-white/60 hover:text-white transition text-sm">Home</Link>
             <Link href="/about" className="text-white/60 hover:text-white transition text-sm">About Us</Link>
+            <Link href="/services" className="text-white/60 hover:text-white transition text-sm">Services</Link>
             <Link href="/contact-us" className="text-white/60 hover:text-white transition text-sm">Contact Us</Link>
             <Link href="/login" className="text-white/60 hover:text-white transition text-sm">Client Portal</Link>
             <Link href="/privacy-policy" className="text-[#ff6b35] hover:text-orange-400 transition text-sm font-semibold inline-flex items-center gap-1 mt-1">

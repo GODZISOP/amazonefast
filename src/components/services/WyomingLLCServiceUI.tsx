@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { 
   ArrowUpRight, 
@@ -97,61 +98,84 @@ export default function WyomingLLCServiceUI({ data }: WyomingLLCServiceUIProps) 
   ];
 
   return (
-    <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pt-28 pb-24 border-t border-white/5">
+    <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24 border-t border-white/5">
       
-      {/* Background ambient glow matching theme */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] rounded-full blur-[150px] pointer-events-none opacity-40"
-        style={{ background: "radial-gradient(circle, rgba(255,107,53,0.2) 0%, rgba(10,4,0,0) 70%)" }}
-      />
-
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 mb-6">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span>/</span>
-          <Link href="/services/llc-formation" className="hover:text-[#ff6b35] transition">LLC Formation</Link>
-          <span>/</span>
-          <span className="text-[#ff6b35] font-semibold">Wyoming LLC</span>
+      {/* FIRST HERO SECTION WITH WYOMING LLC STUDIO LAPTOP BACKGROUND */}
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        {/* Background Laptop Image */}
+        <div className="absolute inset-x-0 top-12 sm:top-16 bottom-0 z-0">
+          <Image
+            src="/wyoming-llc-laptop.jpg"
+            alt="Wyoming LLC Formation"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-[#0a0400]" />
         </div>
 
-        {/* Hero Section (Blueprint from User Screenshot) */}
-        <div className="text-center max-w-3xl mx-auto pt-6 pb-16 sm:pb-20">
-          
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/30 text-[#ff6b35] text-xs sm:text-sm font-semibold mb-6 shadow-inner">
-            <span>👑</span>
-            <span>#1 Recommended State for Non-Residents</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6 break-words">
-            Wyoming LLC Formation
-          </h1>
-
-          <p className="text-white/70 text-base sm:text-lg md:text-xl leading-relaxed mb-8 font-normal">
-            The most popular choice for international founders. Low fees, strong privacy, zero state income tax, and the fastest formation timeline.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#ff6b35] hover:bg-[#ff824d] text-black font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,107,53,0.35)] hover:scale-105"
-            >
-              Form My Wyoming LLC →
-            </Link>
-
-            <Link
-              href={`https://wa.me/923142573033?text=${encodeURIComponent(questionsMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-semibold text-sm sm:text-base transition-all"
-            >
-              Ask Questions First
-            </Link>
+        {/* Top Breadcrumb */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/75 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <Link href="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link href="/services/llc-formation" className="hover:text-[#ff6b35] transition">LLC Formation</Link>
+            <span>/</span>
+            <span className="text-[#ff6b35] font-semibold">Wyoming LLC</span>
           </div>
         </div>
+
+        {/* Bottom Left & Right Text (No center box — keeps laptop screen 100% visible) */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            
+            {/* Left Side: Badge + Heading */}
+            <div className="max-w-md space-y-3 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#ff6b35]/40 text-[#ff6b35] text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>#1 Recommended State for Non-Residents</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                Wyoming LLC <br />
+                <span className="text-[#ff6b35]">Formation Service</span>
+              </h1>
+            </div>
+
+            {/* Right Side: Easy Wording + CTA Buttons */}
+            <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
+              <p className="text-white/90 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+                The most popular choice for international Amazon sellers—low annual fees, strong owner privacy, 0% state income tax, and fast online approval.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition hover:scale-105"
+                >
+                  <span>Form My Wyoming LLC</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                </Link>
+                <Link
+                  href={`https://wa.me/923142573033?text=${encodeURIComponent(questionsMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3.5 rounded-full bg-black/55 backdrop-blur-md hover:bg-white/10 text-white border border-white/15 font-semibold text-xs sm:text-sm transition-all"
+                >
+                  Ask a Question
+                </Link>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 relative z-10 pt-8">
 
         {/* Section 1: Why Wyoming is #1 (6 Feature Cards Grid) */}
         <div className="pt-12 pb-20 border-t border-white/10">

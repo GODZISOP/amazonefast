@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Sparkles,
   TrendingUp,
   Search,
   ShoppingBag,
@@ -187,7 +186,6 @@ export default function ServicesPage() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/30 text-[#ff6b35] text-xs sm:text-sm font-semibold mb-6"
           >
-            <Sparkles className="w-4 h-4" />
             <span>Full-Spectrum E-Commerce & Corporate Solutions</span>
           </motion.div>
 

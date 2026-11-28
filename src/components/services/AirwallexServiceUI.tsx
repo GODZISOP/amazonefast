@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck, TrendingUp, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, TrendingUp, CheckCircle2 } from "lucide-react";
 
 interface AirwallexServiceUIProps {
   data: any;
@@ -200,7 +200,6 @@ export default function AirwallexServiceUI({ data }: AirwallexServiceUIProps) {
                 <div className="bg-[#111111] rounded-[2rem] sm:rounded-[2.5rem] border border-white/10 shadow-2xl flex flex-col overflow-hidden relative z-10">
                   {/* Top Badge Area */}
                   <div className="bg-gradient-to-r from-[#ff6b35]/20 to-[#ff6b35]/5 py-3 flex items-center justify-center gap-1.5 border-b border-[#ff6b35]/20">
-                    <Sparkles size={14} className="text-[#ff6b35]" />
                     <span className="text-[#ff6b35] text-xs font-bold tracking-widest uppercase">Top Choice For Sellers</span>
                   </div>
 
@@ -208,11 +207,6 @@ export default function AirwallexServiceUI({ data }: AirwallexServiceUIProps) {
                   <div className="p-6 sm:p-10 flex flex-col">
                     
                     <h3 className="text-xl sm:text-2xl font-semibold text-white mb-4">Professional Setup</h3>
-                    
-                    <div className="flex items-end gap-1 mb-4">
-                      <span className="text-5xl sm:text-6xl font-black text-white leading-none tracking-tight">${price}</span>
-                      <span className="text-white/50 text-sm sm:text-base font-medium mb-1">/ one-time</span>
-                    </div>
                     
                     <p className="text-white/50 text-sm leading-relaxed mb-6 sm:mb-8">
                       Perfect for sellers that need speed, structure, and a premium setup for success.
@@ -225,7 +219,7 @@ export default function AirwallexServiceUI({ data }: AirwallexServiceUIProps) {
                       className="w-full py-4 bg-[#ff6b35] hover:bg-[#e55a2b] text-white rounded-full font-bold text-sm sm:text-base transition-all shadow-[0_5px_15px_rgba(255,107,53,0.2)] hover:shadow-[0_10px_30px_rgba(255,107,53,0.4)] flex items-center justify-center gap-2 mb-8 relative overflow-hidden group"
                     >
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-                      Pay Now
+                      Get Started on WhatsApp
                     </Link>
 
                     <div className="flex flex-col gap-3.5 sm:gap-4">

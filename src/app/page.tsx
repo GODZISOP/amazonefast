@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Sparkles, Wifi, Menu, X, UserPlus, Landmark, Building2, Boxes, ShieldCheck, Award, TrendingUp, Search, Store, FileText, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Wifi, Menu, X, UserPlus, Landmark, Building2, Boxes, ShieldCheck, Award, TrendingUp, Search, Store, FileText, Check, Copy } from "lucide-react";
 import CardStack from "@/components/CardStack";
 import AccordionGallery from "@/components/AccordionGallery";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -184,7 +184,7 @@ export default function Home() {
             transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
             className="text-white/80 text-base md:text-lg max-w-2xl mb-10 leading-relaxed font-medium"
           >
-            Launch and grow a profitable USA Amazon Wholesale store from anywhere. We handle US LLC setup, direct brand approvals, genuine stock buying, FBA prep, and daily account management.
+            Start and grow your USA Amazon Wholesale FBA business from anywhere in the world. We help you with brand approvals, profitable product sourcing, inventory purchasing, FBA shipments, and complete store management.
           </motion.p>
 
           <motion.div
@@ -208,7 +208,7 @@ export default function Home() {
           >
             <h4 className="text-white font-bold mb-2">Direct Brand Approvals</h4>
             <p className="text-white/70 text-sm leading-relaxed">
-              We secure official brand approvals and real distributor invoices so you can sell high-demand USA products safely on Amazon.
+              We help you get approval to sell popular brands on Amazon with the right documents and genuine invoices.
             </p>
           </motion.div>
 
@@ -221,7 +221,7 @@ export default function Home() {
           >
             <h4 className="text-white font-bold mb-2">Complete Wholesale FBA</h4>
             <p className="text-white/70 text-sm leading-relaxed">
-              From buying profitable stock and prep center shipments to daily orders and sales tracking, our team runs your store end-to-end.
+              We manage your products, inventory, shipments, and daily store activities to keep your Amazon business running smoothly.
             </p>
           </motion.div>
 
@@ -365,7 +365,7 @@ export default function Home() {
                 variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } } }}
                 className="text-lg sm:text-2xl lg:text-[1.45rem] leading-relaxed font-medium flex flex-wrap gap-x-2 gap-y-1 text-white/90"
               >
-                {"We turn USA Amazon Wholesale into a smooth, hands-free business—from direct brand approvals and stock orders to steady monthly profits.".split(" ").map((word, i) => (
+                {"Build your Amazon Wholesale business with the right team. We help with product sourcing, brand approvals, inventory management, and FBA shipments, making your journey simple and hassle-free.".split(" ").map((word, i) => (
                   <motion.span
                     key={i}
                     variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}

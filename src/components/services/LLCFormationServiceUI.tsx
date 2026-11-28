@@ -112,7 +112,7 @@ export default function LLCFormationServiceUI({ data }: LLCFormationServiceUIPro
   const faqs = [
     {
       q: "Which state is best for my Amazon FBA business?",
-      a: "For most non-resident e-commerce sellers, Wyoming is the #1 recommended choice because of its zero state income tax, low $60 annual report fee, and total member privacy. If you want lower upfront cost with great logistics, Florida ($500) is exceptional. If you want corporate weight with central logistics, Texas ($550) is unmatched."
+      a: "For most non-resident e-commerce sellers, Wyoming is the #1 recommended choice because of its zero state income tax, low annual report fee, and total member privacy. If you want great East Coast logistics, Florida is exceptional. If you want strong corporate presence with central US logistics, Texas is unmatched."
     },
     {
       q: "Can I form a US LLC if I don't live in the United States?",
@@ -129,52 +129,74 @@ export default function LLCFormationServiceUI({ data }: LLCFormationServiceUIPro
   ];
 
   return (
-    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pt-28 pb-24">
+    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24">
       
-      {/* Background ambient glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-b from-[#ff6b35]/15 via-[#f97316]/5 to-transparent blur-[160px] pointer-events-none" />
-
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 mb-6">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:text-white transition">Services</Link>
-          <span>/</span>
-          <span className="text-[#ff6b35] font-semibold">LLC Formation</span>
+      {/* FIRST HERO SECTION WITH LLC FORMATION 3D BACKGROUND IMAGE */}
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        {/* Background Image shifted down below navbar so top of LLC FORMATION is completely visible */}
+        <div className="absolute inset-x-0 top-14 sm:top-20 bottom-0 z-0">
+          <Image
+            src="/llc-formation-bg.jpg"
+            alt="US LLC Formation"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          {/* Smooth top & bottom blend */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/60 via-transparent to-[#080503]" />
         </div>
 
-        {/* Hero Section */}
-        <div className="text-center max-w-4xl mx-auto pt-6 pb-16 sm:pb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/30 text-[#ff6b35] text-xs sm:text-sm font-semibold mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>Complete US Corporate Infrastructure for Non-Residents</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6 break-words">
-            US LLC Formation <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/90 to-[#ff6b35]">
-              For Global Founders & Sellers
-            </span>
-          </h1>
-
-          <p className="text-white/70 text-base sm:text-lg md:text-xl leading-relaxed mb-8 max-w-2xl mx-auto font-normal">
-            Launch your 100% remote US LLC with state filing, registered agent, commercial US address, IRS EIN, and business banking. Built specifically for Amazon FBA, Stripe, and international trade.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#ff6b35] hover:bg-[#ff824d] text-black font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,107,53,0.4)] hover:scale-105"
-            >
-              Consult Free on WhatsApp
-              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-            </Link>
+        {/* Top Breadcrumb */}
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/70 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <Link href="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link href="/services" className="hover:text-white transition">Services</Link>
+            <span>/</span>
+            <span className="text-[#ff6b35] font-semibold">LLC Formation</span>
           </div>
         </div>
+
+        {/* Bottom Left & Right Text (No center box — keeps 3D sculpture & LLC FORMATION text 100% visible) */}
+        <div className="max-w-[1300px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            
+            {/* Left Side: Badge + Heading */}
+            <div className="max-w-md space-y-3 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-xs font-semibold">
+                <span>Complete US Company Setup for Non-Residents</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                US LLC Formation <br />
+                <span className="text-[#ff6b35]">For Global Amazon Sellers</span>
+              </h1>
+            </div>
+
+            {/* Right Side: Easy Wording + CTA Button */}
+            <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
+              <p className="text-white/85 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+                Register your US LLC 100% online from anywhere—complete with state filing, registered agent, US address, IRS EIN tax number, and business bank setup for Amazon Wholesale.
+              </p>
+
+              <Link
+                href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition hover:scale-105"
+              >
+                <span>Consult Free on WhatsApp</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-8 relative z-10 pt-14">
 
         {/* 4 State Selection Grid (Direct links to each individual state page) */}
         <div className="pt-6 pb-20">

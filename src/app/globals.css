@@ -25,6 +25,9 @@
 html,
 body {
   overflow-x: hidden;
+  /* `clip` stops horizontal overflow WITHOUT turning body into a scroll container,
+     so position: sticky (scroll-expand hero) keeps working */
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
 }

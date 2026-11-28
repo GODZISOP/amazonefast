@@ -9,6 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatedText } from "@/components/AnimatedText";
 import { SmoothImage } from "@/components/SmoothImage";
+import ScrollExpandHero from "@/components/ScrollExpandHero";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative font-sans overflow-x-hidden bg-[#0a0a0a] text-white pt-32 pb-20 min-h-screen">
+    <div ref={containerRef} className="relative font-sans overflow-x-clip bg-[#0a0a0a] text-white pt-32 pb-20 min-h-screen">
 
       {/* Cinematic Globe Video Background for the Hero Section */}
       <div
@@ -111,6 +112,15 @@ export default function AboutPage() {
             delay={0.2}
           />
         </div>
+
+        </div>
+
+        {/* Scroll-expand animation right after the first section */}
+        <div className="mt-8 sm:mt-16">
+          <ScrollExpandHero />
+        </div>
+
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 relative z-10 pt-24">
 
         {/* Editorial Team Section */}
         <div className="relative w-full max-w-[1200px] mx-auto mb-32 pt-10">

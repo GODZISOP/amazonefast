@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { 
   ArrowUpRight, 
@@ -12,7 +13,6 @@ import {
   Camera,
   Boxes,
   FileCheck2,
-  Sparkles,
   Zap,
   TrendingUp,
   Percent
@@ -30,143 +30,162 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
     {
       step: "01",
       icon: Search,
-      title: "Product Finding",
-      desc: "We find high-demand winning products with low competition and more than 30% to 35% profit margin."
+      title: "Product Research",
+      desc: "We find products that customers want to buy and that have good sales and profit potential."
     },
     {
       step: "02",
       icon: TrendingUp,
       title: "Competitor Research",
-      desc: "We study competitor top products and customer bad reviews to fix problems and make a better product."
+      desc: "We study other sellers, product prices, and customer reviews to find ways to make your product stand out."
     },
     {
       step: "03",
       icon: Factory,
-      title: "Manufacturing & Sourcing",
-      desc: "We talk directly to factories, get good sample pieces, and negotiate the lowest unit price for production."
+      title: "Product Sourcing & Manufacturing",
+      desc: "We find trusted manufacturers, compare prices, contact suppliers, and arrange product samples."
     },
     {
       step: "04",
       icon: ShieldCheck,
-      title: "Patent Check & Design",
-      desc: "We check US and international patents to make sure the product design is 100% legal with zero copy issues."
+      title: "Brand Name & Product Design",
+      desc: "We help you choose a brand name, create your product design, and review available patent information."
     },
     {
       step: "05",
       icon: FileCheck2,
-      title: "Product Testing & Quality Check",
-      desc: "We test product samples and check factory batch quality before products are shipped to Amazon."
+      title: "Product Quality Check",
+      desc: "We check product samples and work with manufacturers to make sure your products meet the required quality standards."
     },
     {
       step: "06",
       icon: Boxes,
-      title: "Product Labeling & Packaging",
-      desc: "Custom box packaging design, logo placement, barcode labels, and Amazon safety stickers."
+      title: "Custom Packaging & Labeling",
+      desc: "We design product packaging with your brand name, logo, and required Amazon labels."
     },
     {
       step: "07",
       icon: Camera,
-      title: "Graphic & Product Photography",
-      desc: "Professional studio photos, 3D pictures, product feature graphics, and lifestyle images."
+      title: "Product Photography & Graphics",
+      desc: "We arrange professional product photos, lifestyle images, and attractive graphics to make your products stand out."
     },
     {
       step: "08",
-      icon: Sparkles,
-      title: "A+ Content & Listing Setup",
-      desc: "Beautiful A+ Content (EBC) with comparison tables and sales copywriting to turn visitors into buyers."
+      icon: FileCheck2,
+      title: "Amazon Listing & A+ Content",
+      desc: "We create product titles, descriptions, bullet points, images, and A+ Content to help customers understand your products."
     },
     {
       step: "09",
       icon: Zap,
-      title: "PPC Marketing Strategy from Scratch",
-      desc: "We set up Amazon ads from scratch to get fast initial sales and rank your product on Page 1."
+      title: "Amazon PPC & Advertising",
+      desc: "We create and manage Amazon advertising campaigns to attract more customers, increase sales, and grow your brand."
     }
   ];
 
   const faqs = [
     {
-      q: "How does the incubation and 60/40 profit share model work?",
-      a: "For the first 6 months, our team builds everything from scratch (finding the product, factory sourcing, patent check, photos, packaging, and ads). Starting in Month 7, once the product is making profit, there is no monthly fee. We share net profit: 60% goes to you, and 40% goes to AmazonFast."
+      q: "What is Amazon Private Label?",
+      a: "Amazon Private Label means selling products under your own brand name. You choose a product, create your brand, and sell it through your Amazon store."
     },
     {
-      q: "What is included in the service?",
-      a: "Everything needed to launch: product hunting, competitor study, factory manufacturing, patent check, product quality testing, custom packaging and labels, professional photography, A+ content, and PPC ads from scratch."
+      q: "How does your profit-sharing model work?",
+      a: "After the first six months, we move to a profit-sharing model. You and AmazonFast share the agreed business profits according to the agreed terms."
     },
     {
-      q: "Who owns the Amazon account, brand, and inventory?",
-      a: "You own 100% of the brand, inventory, and Amazon account. AmazonFast works as your expert management team."
+      q: "What services do you provide?",
+      a: "We help with product research, manufacturer selection, product design, packaging, photography, listing creation, and Amazon advertising."
     },
     {
-      q: "How much budget is needed for stock and manufacturing?",
-      a: "We recommend having around $3,000 to $5,000 for purchasing initial product stock, shipping to Amazon, and starting ads."
+      q: "Who owns the brand and Amazon account?",
+      a: "Your brand and Amazon account remain yours, according to the agreed business terms."
+    },
+    {
+      q: "How much investment do I need to start?",
+      a: "Your investment depends on the product, manufacturing costs, order quantity, shipping, and advertising budget. We help you understand the requirements before starting."
+    },
+    {
+      q: "How long does it take to launch a product?",
+      a: "The timeline depends on product selection, manufacturing, packaging, shipping, and Amazon listing preparation."
     }
   ];
 
   return (
-    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pt-28 pb-24">
+    <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24">
       
-      {/* Background glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#ff6b35]/15 to-transparent blur-[140px] pointer-events-none" />
-
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 relative z-10">
-        
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-white/50 mb-6">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:text-white transition">Services</Link>
-          <span>/</span>
-          <span className="text-[#ff6b35]">Private Label Account Management</span>
+      {/* FIRST HERO SECTION WITH ACCOUNT MANAGEMENT 3D BACKGROUND IMAGE */}
+      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+        {/* Background Image shifted down below navbar so top of ACCOUNT MANAGEMENT is completely visible */}
+        <div className="absolute inset-x-0 top-14 sm:top-20 bottom-0 z-0">
+          <Image
+            src="/private-label-bg.jpg?v=2"
+            alt="Amazon Private Label Account Management"
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          {/* Smooth top & bottom blend */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/60 via-transparent to-[#080503]" />
         </div>
 
-        {/* HERO SECTION */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/10 border border-[#ff6b35]/30 text-[#ff6b35] text-xs font-semibold">
-            <Sparkles size={14} />
-            <span>Complete Brand Launch From Scratch</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight break-words">
-            Amazon Private Label <br />
-            <span className="text-[#ff6b35]">Account Management</span>
-          </h1>
-
-          <p className="text-white/70 text-sm sm:text-base leading-relaxed">
-            We build and manage your complete Amazon brand from scratch. Product finding, competitor research, factory sourcing, patent check, product testing, custom packaging, photography, A+ content, and PPC ads.
-          </p>
-
-          {/* Quick Price Pill */}
-          <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 bg-white/[0.04] border border-white/10 px-4 sm:px-6 py-3 rounded-2xl">
-            <div>
-              <span className="text-xs text-white/50 block">Months 1 to 6</span>
-              <span className="text-base sm:text-lg font-bold text-white">$500 / month</span>
-            </div>
-            <div className="hidden sm:block w-px h-8 bg-white/10" />
-            <div>
-              <span className="text-xs text-white/50 block">Month 7 onwards</span>
-              <span className="text-base sm:text-lg font-bold text-[#ff6b35]">60 / 40 Profit Share</span>
-            </div>
-          </div>
-
-          <div className="pt-3">
-            <a 
-              href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-8 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition"
-            >
-              <span>Get Started on WhatsApp</span>
-              <ArrowUpRight size={16} />
-            </a>
+        {/* Top Breadcrumb */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-white/70 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <Link href="/" className="hover:text-white transition">Home</Link>
+            <span>/</span>
+            <Link href="/services" className="hover:text-white transition">Services</Link>
+            <span>/</span>
+            <span className="text-[#ff6b35] font-semibold">Private Label Account Management</span>
           </div>
         </div>
 
-        {/* WHAT WE DO (9 EASY STEPS) */}
+        {/* Bottom Left & Right Text (No center box — keeps 3D sculpture & ACCOUNT MANAGEMENT text 100% visible) */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            
+            {/* Left Side: Badge + Heading */}
+            <div className="max-w-md space-y-3.5 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-xs font-semibold">
+                <span>Amazon Private Label Account Management</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                Start Your Own <br />
+                <span className="text-[#ff6b35]">Amazon Brand</span>
+              </h1>
+            </div>
+
+            {/* Right Side: Easy Wording + CTA Button */}
+            <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
+              <p className="text-white/85 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+                Want to sell products under your own brand on Amazon? We help you choose the right products, find trusted manufacturers, create your brand, design packaging, and launch your products. Our team also helps manage your Amazon store and advertising.
+              </p>
+
+              <a 
+                href={`https://wa.me/923142573033?text=${encodeURIComponent(whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#ff6b35] hover:bg-[#ea5c2b] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-lg shadow-[#ff6b35]/30 transition hover:scale-105"
+              >
+                <span>Get Started on WhatsApp</span>
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 relative z-10 pt-16">
+
+        {/* OUR SERVICES (9 STEPS) */}
         <div className="mb-20">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-1">
-            <span className="text-xs uppercase tracking-wider text-[#ff6b35] font-bold">What We Do</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Full Service From Scratch</h2>
-            <p className="text-white/60 text-xs sm:text-sm">We handle all 9 tasks so you don’t have to worry about anything.</p>
+            <span className="text-xs uppercase tracking-wider text-[#ff6b35] font-bold">Our Services</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">Everything You Need to Start Your Own Brand</h2>
+            <p className="text-white/60 text-xs sm:text-sm">We help you at every step, from choosing the right product to launching and managing your Amazon brand.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -181,7 +200,7 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
                     <div className="w-10 h-10 rounded-xl bg-[#ff6b35]/15 flex items-center justify-center text-[#ff6b35]">
                       <IconC size={20} />
                     </div>
-                    <span className="text-xs font-mono text-white/40">{st.step}</span>
+                    <span className="text-xs font-mono text-white/40">{st.step}.</span>
                   </div>
 
                   <h3 className="text-base font-bold text-white mb-2">{st.title}</h3>
@@ -192,14 +211,14 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
           </div>
         </div>
 
-        {/* PRICING DETAILS SECTION */}
+        {/* OUR PRICING SECTION */}
         <div className="mb-20">
           <div className="rounded-3xl bg-gradient-to-b from-[#1c0c05] via-[#120703] to-[#0a0401] border-2 border-[#ff6b35]/40 p-7 sm:p-10 max-w-4xl mx-auto">
             
             <div className="text-center mb-8 pb-6 border-b border-white/10">
-              <span className="text-xs font-mono uppercase text-[#ff6b35] font-semibold">Payment Details</span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">Simple 2-Step Fee Model</h2>
-              <p className="text-xs sm:text-sm text-white/60 mt-1">Pay $500 per month for the first 6 months, then we share profit 60/40.</p>
+              <span className="text-xs font-mono uppercase text-[#ff6b35] font-semibold">Our Pricing</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">Simple & Clear Payment Plan</h2>
+              <p className="text-xs sm:text-sm text-white/60 mt-1">We follow a two-step payment plan to build and manage your Amazon Private Label business.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -209,34 +228,26 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
                 <span className="text-xs font-mono text-[#ff6b35] bg-[#ff6b35]/10 px-2.5 py-0.5 rounded-full border border-[#ff6b35]/20 inline-block mb-3">
                   Step 1: First 6 Months
                 </span>
-                <div className="mb-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white block">$500</span>
-                  <span className="text-xs text-white/50 block mt-0.5">per month for 6 months</span>
-                </div>
                 <p className="text-xs text-white/70 leading-relaxed mb-4">
-                  We build your entire brand from scratch: product finding, factory sourcing, packaging, testing, photography, A+ content, and PPC launch.
+                  During the first six months, we work on building your brand and getting your products ready to sell on Amazon.
                 </p>
                 <div className="space-y-2 text-xs text-white/80">
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Product Finding & Competitor Study</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Factory Sourcing & Price Negotiation</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Patent Check & Design</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Product Labeling & Testing</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Photos, A+ Content & Launch Ads</span>
-                  </div>
+                  {[
+                    "Product Research",
+                    "Competitor Research",
+                    "Finding Manufacturers",
+                    "Product Design & Development",
+                    "Product Testing",
+                    "Custom Packaging",
+                    "Product Photography",
+                    "Amazon Listing & A+ Content",
+                    "PPC Campaign Setup"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <Check size={14} className="text-[#ff6b35]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -245,34 +256,23 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
                 <span className="text-xs font-mono text-black bg-[#ff6b35] font-extrabold px-2.5 py-0.5 rounded-full inline-block mb-3">
                   Step 2: Month 7 Onwards
                 </span>
-                <div className="mb-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#ffaa75] block">60 / 40</span>
-                  <span className="text-xs text-white/50 block mt-0.5">Profit Share (No monthly fee)</span>
-                </div>
                 <p className="text-xs text-white/70 leading-relaxed mb-4">
-                  Once your product is selling and making profit, there is zero fixed monthly charge. We only take our share from net profits.
+                  After the first six months, we move to a profit-sharing model with no fixed monthly management fee.
                 </p>
                 <div className="space-y-2 text-xs text-white/85">
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>60% profit to You</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>40% profit to AmazonFast</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>No fixed monthly retainer</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Daily account care & restock orders</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-[#ff6b35]" />
-                    <span>Continuous PPC scaling & growth</span>
-                  </div>
+                  {[
+                    "Profit Sharing Between You and AmazonFast",
+                    "Daily Account Management",
+                    "Advertising Management",
+                    "Inventory Monitoring",
+                    "Stock Reordering",
+                    "Continuous Business Growth"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <Check size={14} className="text-[#ff6b35]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -297,8 +297,8 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
         {/* FAQS SECTION */}
         <div className="max-w-2xl mx-auto mb-20">
           <div className="text-center mb-8 space-y-1">
-            <span className="text-[#ff6b35] text-xs font-bold uppercase tracking-wider">Helpful Answers</span>
-            <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+            <span className="text-[#ff6b35] text-xs font-bold uppercase tracking-wider">Frequently Asked Questions</span>
+            <h2 className="text-2xl font-bold text-white">Common Questions About Amazon Private Label</h2>
           </div>
 
           <div className="space-y-3">
@@ -330,9 +330,9 @@ export default function PrivateLabelServiceUI({ data }: PrivateLabelServiceUIPro
         {/* BOTTOM FINAL CTA */}
         <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-8 sm:p-10 text-center">
           <div className="max-w-xl mx-auto space-y-3">
-            <h2 className="text-2xl font-bold text-white">Ready to start your own brand?</h2>
+            <h2 className="text-2xl font-bold text-white">Ready to Start Your Own Amazon Brand?</h2>
             <p className="text-white/60 text-xs sm:text-sm">
-              Send us a message on WhatsApp. We will talk through your goals and start the first step together.
+              Have a product idea? Let us help you turn it into your own Amazon business. We support you with product research, manufacturing, branding, packaging, listings, and store management.
             </p>
             <div className="pt-2">
               <a 
