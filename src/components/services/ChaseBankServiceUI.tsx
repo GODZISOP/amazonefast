@@ -61,7 +61,7 @@ export default function ChaseBankServiceUI({ data }: ChaseBankServiceUIProps) {
           <div className="lg:col-span-5 relative h-[280px] sm:h-[450px] lg:h-[700px] flex items-center justify-center">
             <div className="relative w-full h-full drop-shadow-[0_0_50px_rgba(255,107,53,0.15)] rounded-[2.5rem] overflow-hidden">
               <Image 
-                src="/chase-hero-alternate.png"
+                src="/chase-hero-alternate.webp"
                 alt="Chase Bank App" 
                 fill 
                 className="object-contain object-center scale-110"
@@ -180,7 +180,7 @@ export default function ChaseBankServiceUI({ data }: ChaseBankServiceUIProps) {
           <div className="w-full lg:w-1/2 relative h-[250px] sm:h-[380px] lg:h-[550px]">
             <div className="absolute inset-0 rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-white/10 bg-[#111]">
               <Image 
-                src="/chase-hand.png" 
+                src="/chase-hand.webp" 
                 alt="Chase Bank Corporate Card" 
                 fill 
                 className="object-cover object-center"

@@ -92,7 +92,7 @@ export const serviceDetails = {
     "title": "Payoneer Setup",
     "tagline": "Digital Wallet Setup",
     "description": "Set up a professional Payoneer account to manage your international Amazon payouts securely and efficiently with low transaction fees.",
-    "image": "/srv_payoneer_setup.png",
+    "image": "/srv_payoneer_setup.webp",
     "benefits": [
       "Fast Account Approval",
       "Multi-Currency Receiving Accounts",
@@ -180,7 +180,7 @@ export const serviceDetails = {
     "title": "Wise Setup",
     "tagline": "Digital Wallet Setup",
     "description": "Get your Wise (formerly TransferWise) business account set up correctly for Amazon to receive funds with real exchange rates and zero hidden fees.",
-    "image": "/srv_wise_setup.png",
+    "image": "/srv_wise_setup.webp",
     "benefits": [
       "Real Mid-Market Exchange Rate",
       "Local Bank Details in 10+ Currencies",
@@ -268,7 +268,7 @@ export const serviceDetails = {
     "title": "Stripe Setup",
     "tagline": "Digital Wallet Setup",
     "description": "Professional Stripe account setup to process global payments, manage cash flow, and integrate flawlessly with your e-commerce ecosystem.",
-    "image": "/srv_account_reinstatement.png",
+    "image": "/srv_account_reinstatement.webp",
     "benefits": [
       "Accept Global Payments",
       "Advanced Fraud Protection",
@@ -356,7 +356,7 @@ export const serviceDetails = {
     "title": "Amazon PPC Advertising",
     "tagline": "Maximize ROAS and Dominate Your Niche",
     "description": "Stop wasting money on ineffective ad campaigns. Our Amazon PPC experts use advanced data analytics, keyword harvesting, and bidding algorithms to lower your ACoS, increase your organic ranking, and maximize your profitability.",
-    "image": "/srv_amazon_ppc_new.png",
+    "image": "/srv_amazon_ppc_new.webp",
     "benefits": [
       "In-Depth Keyword & Competitor Research",
       "Campaign Setup (Sponsored Products, Brands, Display)",
@@ -444,7 +444,7 @@ export const serviceDetails = {
     "title": "Amazon Account Creation",
     "tagline": "Professional Setup & Verification",
     "description": "Avoid suspension on day one. We professionally set up and verify your Amazon Seller Central account, ensuring all legal and tax details are perfectly aligned.",
-    "image": "/srv_amazon_creation.png",
+    "image": "/srv_amazon_creation.webp",
     "benefits": [
       "Guaranteed Approval Process",
       "CNIC/Passport (PK), Aadhaar (IN), National ID (Other)",
@@ -793,7 +793,7 @@ export const serviceDetails = {
     "title": "Listing SEO & Optimization",
     "tagline": "Rank Higher, Sell Faster",
     "description": "Professional service by AmazonFast.",
-    "image": "/srv_listing_seo_new.png",
+    "image": "/srv_listing_seo_new.webp",
     "benefits": [
       "Premium Service",
       "Dedicated Support",
@@ -880,7 +880,7 @@ export const serviceDetails = {
     "title": "Account Reinstatement",
     "tagline": "Professional Appeals & Reinstatement Plans",
     "description": "Professional service by AmazonFast.",
-    "image": "/srv_account_reinstatement.png",
+    "image": "/srv_account_reinstatement.webp",
     "benefits": [
       "Premium Service",
       "Dedicated Support",
@@ -1054,7 +1054,7 @@ export const serviceDetails = {
     "title": "Chase Bank Setup",
     "tagline": "Physical Bank Setup",
     "description": "Professional service by AmazonFast.",
-    "image": "/srv_account_reinstatement.png",
+    "image": "/srv_account_reinstatement.webp",
     "benefits": [
       "Premium Service",
       "Dedicated Support",
@@ -1141,7 +1141,7 @@ export const serviceDetails = {
     "title": "Bank of America Setup",
     "tagline": "Physical Bank Setup",
     "description": "Professional service by AmazonFast.",
-    "image": "/srv_account_reinstatement.png",
+    "image": "/srv_account_reinstatement.webp",
     "benefits": [
       "Premium Service",
       "Dedicated Support",

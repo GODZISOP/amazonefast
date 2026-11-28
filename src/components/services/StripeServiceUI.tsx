@@ -62,7 +62,7 @@ export default function StripeServiceUI({ data }: StripeServiceUIProps) {
             <div className="relative w-full aspect-[4/3] md:aspect-[16/10] rounded-2xl sm:rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 group">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#ff6b35]/10 to-transparent z-10 pointer-events-none mix-blend-overlay"></div>
               <Image 
-                src="/stripe-hero.png" 
+                src="/stripe-hero.webp" 
                 alt="Stripe Dashboard and Card" 
                 fill sizes="(max-width: 768px) 100vw, 50vw" 
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -91,7 +91,7 @@ export default function StripeServiceUI({ data }: StripeServiceUIProps) {
             {/* Added Card on the right */}
             <div className="w-full max-w-[450px] lg:max-w-[500px] aspect-[1.58] relative transform rotate-6 hover:-rotate-2 transition-transform duration-500 hidden md:block">
                <Image 
-                 src="/stripe-hero.png" 
+                 src="/stripe-hero.webp" 
                  alt="Stripe Business Card" 
                  fill sizes="(max-width: 768px) 100vw, 50vw" 
                  className="object-contain drop-shadow-[0_30px_60px_rgba(136,224,0,0.25)]"
@@ -107,7 +107,7 @@ export default function StripeServiceUI({ data }: StripeServiceUIProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 h-auto">
           <div className="col-span-1 bg-[#111] rounded-2xl sm:rounded-[32px] overflow-hidden relative flex flex-col justify-end p-6 sm:p-8 min-h-[260px] sm:min-h-[300px] border border-white/5">
             <Image 
-              src="/stripe-hero.png"
+              src="/stripe-hero.webp"
               alt="Wallet Feature"
               fill sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-bottom opacity-80"
@@ -153,7 +153,7 @@ export default function StripeServiceUI({ data }: StripeServiceUIProps) {
           <div className="w-full lg:w-1/2 flex justify-center items-center">
             <div className="w-full max-w-[380px] sm:max-w-[450px] lg:max-w-[500px] aspect-[1.58] relative transform rotate-0 sm:-rotate-6 hover:rotate-0 transition-transform duration-700">
                <Image 
-                 src="/stripe-hero.png" 
+                 src="/stripe-hero.webp" 
                  alt="Stripe Business Card" 
                  fill sizes="(max-width: 768px) 100vw, 50vw" 
                  className="object-contain drop-shadow-[0_30px_60px_rgba(136,224,0,0.3)]"

@@ -124,7 +124,7 @@ export default function WalletServiceUI({ data }: WalletServiceUIProps) {
             <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[450px] z-10 mx-auto">
               <div className="transform rotate-0 sm:-rotate-6 hover:rotate-0 hover:scale-105 transition-all duration-700 relative">
                 <Image 
-                  src="/payoneer-card.png" 
+                  src="/payoneer-card.webp" 
                   alt="Payoneer Card" 
                   width={800}
                   height={500}

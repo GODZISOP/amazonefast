@@ -8,9 +8,9 @@ type MediaMode = "video" | "image";
 // All media is local and matches the AmazonFast dark + orange theme
 const MODES = {
   video: {
-    bg: "/homepage-hero.png",
+    bg: "/homepage-hero.webp",
     media: "/hero-background.mp4",
-    poster: "/theme-gradient.png",
+    poster: "/theme-gradient.webp",
     lines: ["Grow Your", "Amazon Business"],
     overlayStart: 0.42,
     overlayDrop: 0.26,
@@ -18,7 +18,7 @@ const MODES = {
   },
   image: {
     bg: "/section2-highres.jpg",
-    media: "/theme-gradient.png",
+    media: "/theme-gradient.webp",
     poster: "",
     lines: ["Start Your", "Amazon Account"],
     overlayStart: 0.5,

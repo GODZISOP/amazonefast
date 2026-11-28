@@ -124,9 +124,9 @@ export default function BrandApprovalsServiceUI({ data }: BrandApprovalsServiceU
     <div className="bg-[#080503] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24">
       
       {/* FIRST HERO SECTION WITH BRAND APPROVAL 3D BACKGROUND IMAGE */}
-      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+      <section className="relative w-full min-h-[660px] sm:min-h-[94vh] flex flex-col justify-between pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
         {/* Background Image shifted down below navbar so top of BRAND APPROVAL is completely visible */}
-        <div className="absolute inset-x-0 top-14 sm:top-20 bottom-0 z-0">
+        <div className="absolute inset-x-0 top-12 sm:top-20 bottom-0 z-0">
           <Image
             src="/brand-approval-bg.jpg"
             alt="Amazon Brand Approval"
@@ -134,15 +134,15 @@ export default function BrandApprovalsServiceUI({ data }: BrandApprovalsServiceU
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-cover object-center sm:object-top"
           />
-          {/* Smooth top & bottom blend */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/60 via-transparent to-[#080503]" />
+          {/* Smooth top & bottom blend with stronger mobile contrast for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/85 via-[#040201]/50 to-[#080503] sm:from-[#040201]/60 sm:via-transparent sm:to-[#080503]" />
         </div>
 
         {/* Top Breadcrumb */}
         <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-white/70 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-wider text-white/70 bg-black/50 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/10">
             <Link href="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <Link href="/services" className="hover:text-white transition">Services</Link>
@@ -151,26 +151,26 @@ export default function BrandApprovalsServiceUI({ data }: BrandApprovalsServiceU
           </div>
         </div>
 
-        {/* Bottom Left & Right Text (No center box — keeps 3D sculpture & BRAND APPROVAL text 100% visible) */}
-        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        {/* Bottom Left & Right Text (Responsive stack on mobile, side-by-side on desktop) */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-16 sm:pt-40 md:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
             
             {/* Left Side: Badge + Heading */}
-            <div className="max-w-md space-y-3 text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-xs font-semibold">
-                <ShieldCheck size={14} />
+            <div className="max-w-xl space-y-3 sm:space-y-3.5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6b35]/15 border border-[#ff6b35]/35 text-[#ff6b35] text-[11px] sm:text-xs font-semibold">
+                <ShieldCheck size={14} className="shrink-0" />
                 <span>Official Amazon Brand Approvals</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-                Get Approved to Sell <br />
+                Get Approved to Sell <br className="hidden xs:inline" />
                 <span className="text-[#ff6b35]">Big Brands on Amazon</span>
               </h1>
             </div>
 
             {/* Right Side: Easy Wording + CTA Button */}
             <div className="max-w-md space-y-4 text-left md:text-right flex flex-col items-start md:items-end">
-              <p className="text-white/85 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+              <p className="text-white/85 text-xs sm:text-base leading-relaxed drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
                 We help you get official permission to sell popular brands on Amazon with a real Letter of Authorization (LOA), genuine supplier invoices, and full account approval.
               </p>
 

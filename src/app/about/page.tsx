@@ -212,7 +212,7 @@ export default function AboutPage() {
             {/* Image Box */}
             <div className="w-full md:w-[45%] flex flex-col items-end md:ml-auto relative">
               <SmoothImage
-                src="/theme-gradient.png"
+                src="/theme-gradient.webp"
                 alt="Account setup and brand registry"
                 aspectRatio="aspect-[4/5]"
               />
@@ -223,7 +223,7 @@ export default function AboutPage() {
         {/* Cosmic Stats Section */}
         <div className="w-full max-w-[1200px] mx-auto mb-32">
           <SmoothImage
-            src="/amazon-account-setup.png"
+            src="/amazon-account-setup.webp"
             alt="Amazon Fast Services Audience Stats"
             aspectRatio=""
             className="h-[450px] md:h-[550px] rounded-[30px] md:rounded-[40px] border border-[#ff3b30]/20 shadow-[0_0_80px_rgba(255,59,48,0.15)] bg-[#050000]"

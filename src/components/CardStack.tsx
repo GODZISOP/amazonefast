@@ -4,10 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 const initialCards = [
-  { id: 1, src: "/wise-card.png", alt: "Wise Card" },
-  { id: 2, src: "/payoneer-card.png", alt: "Payoneer Card" },
-  { id: 3, src: "/airwallex-card.png", alt: "Airwallex Card" }, // Fixed spaces in filename
-  { id: 4, src: "/stripe-hero.png", alt: "Stripe Card" }
+  { id: 1, src: "/wise-card.webp", alt: "Wise Card" },
+  { id: 2, src: "/payoneer-card.webp", alt: "Payoneer Card" },
+  { id: 3, src: "/airwallex-card.webp", alt: "Airwallex Card" }, // Fixed spaces in filename
+  { id: 4, src: "/stripe-hero.webp", alt: "Stripe Card" }
 ];
 
 import { playTapSound } from "@/utils/sound";

@@ -101,7 +101,7 @@ export default function WyomingLLCServiceUI({ data }: WyomingLLCServiceUIProps) 
     <div className="bg-[#0a0400] min-h-screen text-white font-sans selection:bg-[#ff6b35]/30 overflow-x-hidden pb-24 border-t border-white/5">
       
       {/* FIRST HERO SECTION WITH WYOMING LLC STUDIO LAPTOP BACKGROUND */}
-      <section className="relative w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
+      <section className="relative w-full min-h-[660px] sm:min-h-[94vh] flex flex-col justify-between pt-20 sm:pt-28 pb-10 sm:pb-16 overflow-hidden border-b border-white/10 bg-[#040201]">
         {/* Background Laptop Image */}
         <div className="absolute inset-x-0 top-12 sm:top-16 bottom-0 z-0">
           <Image
@@ -113,12 +113,12 @@ export default function WyomingLLCServiceUI({ data }: WyomingLLCServiceUIProps) 
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-[#0a0400]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#040201]/85 via-[#040201]/50 to-[#0a0400] sm:from-black/35 sm:via-transparent sm:to-[#0a0400]" />
         </div>
 
         {/* Top Breadcrumb */}
         <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/75 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest text-white/75 bg-black/50 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/10">
             <Link href="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <Link href="/services/llc-formation" className="hover:text-[#ff6b35] transition">LLC Formation</Link>
@@ -127,19 +127,19 @@ export default function WyomingLLCServiceUI({ data }: WyomingLLCServiceUIProps) 
           </div>
         </div>
 
-        {/* Bottom Left & Right Text (No center box — keeps laptop screen 100% visible) */}
-        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-44 sm:pt-56">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        {/* Bottom Left & Right Text (Responsive stack on mobile, side-by-side on desktop) */}
+        <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 relative z-10 mt-auto pt-16 sm:pt-40 md:pt-56">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
             
             {/* Left Side: Badge + Heading */}
-            <div className="max-w-md space-y-3 text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#ff6b35]/40 text-[#ff6b35] text-xs font-semibold">
+            <div className="max-w-xl space-y-3 sm:space-y-3.5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#ff6b35]/40 text-[#ff6b35] text-[11px] sm:text-xs font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>#1 Recommended State for Non-Residents</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-                Wyoming LLC <br />
+                Wyoming LLC <br className="hidden xs:inline" />
                 <span className="text-[#ff6b35]">Formation Service</span>
               </h1>
             </div>

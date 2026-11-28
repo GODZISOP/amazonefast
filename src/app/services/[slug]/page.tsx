@@ -148,7 +148,7 @@ const serviceDetails: Record<string, any> = {
     title: "Amazon Account Creation",
     tagline: "Professional Setup & Verification",
     description: "Avoid suspension on day one. We professionally set up and verify your Amazon Seller Central account, ensuring all legal and tax details are perfectly aligned.",
-    image: "/srv_amazon_creation.png",
+    image: "/srv_amazon_creation.webp",
     benefits: [
       "Guaranteed Approval Process",
       "Utility Bill & Identity Verification",
@@ -161,7 +161,7 @@ const serviceDetails: Record<string, any> = {
     title: "Amazon Advertising Management",
     tagline: "Grow Your Amazon Sales with Ads",
     description: "We create and manage Amazon ads to help more customers find your products. From choosing the right keywords to managing your ad budget, we work to improve your ads and get better results.",
-    image: "/srv_amazon_ppc_new.png",
+    image: "/srv_amazon_ppc_new.webp",
     benefits: [
       "Keyword Research",
       "Ad Setup",
@@ -216,7 +216,7 @@ const serviceDetails: Record<string, any> = {
     title: "Listing SEO & Optimization",
     tagline: "Rank Higher, Sell Faster",
     description: "Without visibility, even the best product won't sell. We strategically optimize your product titles, bullet points, backend search terms, and descriptions to ensure maximum visibility on Amazon's A9 search algorithm.",
-    image: "/srv_listing_seo_new.png",
+    image: "/srv_listing_seo_new.webp",
     benefits: [
       "Comprehensive Keyword Research",
       "SEO-Optimized Titles & Bullets",
@@ -229,7 +229,7 @@ const serviceDetails: Record<string, any> = {
     title: "Account Reinstatement",
     tagline: "Professional Appeals & Reinstatement Plans",
     description: "A suspended Amazon account can be devastating to your business. Our team of policy experts crafts tailored Plans of Action (POA) and handles all communication with Amazon to get your account reactivated quickly and securely.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "In-Depth Suspension Analysis",
       "Customized Plan of Action (POA)",
@@ -242,7 +242,7 @@ const serviceDetails: Record<string, any> = {
     title: "Payoneer Setup",
     tagline: "Digital Wallet Setup",
     description: "Set up a professional Payoneer account to manage your international Amazon payouts securely and efficiently with low transaction fees.",
-    image: "/srv_payoneer_setup.png",
+    image: "/srv_payoneer_setup.webp",
     benefits: [
       "Fast Account Approval",
       "Multi-Currency Receiving Accounts",
@@ -255,7 +255,7 @@ const serviceDetails: Record<string, any> = {
     title: "Wise Setup",
     tagline: "Digital Wallet Setup",
     description: "Get your Wise (formerly TransferWise) business account set up correctly for Amazon to receive funds with real exchange rates and zero hidden fees.",
-    image: "/srv_wise_setup.png",
+    image: "/srv_wise_setup.webp",
     benefits: [
       "Real Mid-Market Exchange Rate",
       "Local Bank Details in 10+ Currencies",
@@ -281,7 +281,7 @@ const serviceDetails: Record<string, any> = {
     title: "Stripe Setup",
     tagline: "Digital Wallet Setup",
     description: "Professional Stripe account setup to process global payments, manage cash flow, and integrate flawlessly with your e-commerce ecosystem.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Accept Global Payments",
       "Advanced Fraud Protection",
@@ -294,7 +294,7 @@ const serviceDetails: Record<string, any> = {
     title: "Chase Bank Setup",
     tagline: "Physical Bank Setup",
     description: "Get a legitimate physical US bank account with Chase Bank for your Amazon business, providing ultimate credibility and financial flexibility.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Premium US Banking Entity",
       "High-Limit Business Credit Cards",
@@ -307,7 +307,7 @@ const serviceDetails: Record<string, any> = {
     title: "Bank of America Setup",
     tagline: "Physical Bank Setup",
     description: "Establish a strong financial foundation with a Bank of America physical business account, tailored for international Amazon sellers.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Top-Tier US Physical Bank",
       "Business Advantage Banking",
@@ -320,7 +320,7 @@ const serviceDetails: Record<string, any> = {
     title: "US LLC Formation",
     tagline: "Turnkey US LLC Setup for Global Founders",
     description: "Launch your compliant US company 100% remotely. No SSN or US visa needed. Includes state filing, registered agent, US address, IRS EIN, and US business bank account setup.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "100% Non-Resident Remote Setup",
       "Official US Commercial Address & Mail Scanning",
@@ -333,7 +333,7 @@ const serviceDetails: Record<string, any> = {
     title: "Wyoming LLC Formation",
     tagline: "Most Popular for Non-Residents",
     description: "Wyoming LLC formation for international founders. Low fees, strong privacy, zero state income tax, and fastest formation timeline.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Wyoming Secretary of State Filing Included",
       "Full Member Anonymity & Privacy",
@@ -346,7 +346,7 @@ const serviceDetails: Record<string, any> = {
     title: "Florida LLC Formation",
     tagline: "East Coast E-Commerce Hub",
     description: "Form your Florida LLC directly through Sunbiz. Prime logistics gateway for Amazon FBA imports and zero personal state income tax.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Florida State Filing Fee Included",
       "Direct Sunbiz Electronic Processing",
@@ -359,7 +359,7 @@ const serviceDetails: Record<string, any> = {
     title: "Texas LLC Formation",
     tagline: "Economic & Logistics Powerhouse",
     description: "Establish your Texas LLC in the #2 US economy. Zero personal income tax, $2.47M franchise tax exemption, and central Amazon FBA mega-hubs.",
-    image: "/srv_account_reinstatement.png",
+    image: "/srv_account_reinstatement.webp",
     benefits: [
       "Texas SOS Statutory Fee Included",
       "$2.47M Franchise Tax Exemption",

@@ -78,7 +78,7 @@ export default function AirwallexServiceUI({ data }: AirwallexServiceUIProps) {
             <div className="absolute inset-0 bg-gradient-to-tr from-[#0a0a0a] via-transparent to-transparent z-10 pointer-events-none opacity-50"></div>
             
             <Image 
-              src="/airwallex-hero-v2.png"
+              src="/airwallex-hero-v2.webp"
               alt="Airwallex Premium Account" 
               fill sizes="(max-width: 768px) 100vw, 50vw" 
               className="object-cover object-center"
@@ -116,7 +116,7 @@ export default function AirwallexServiceUI({ data }: AirwallexServiceUIProps) {
 
           <div className="w-full lg:w-1/3 h-[240px] sm:h-[350px] md:h-[400px] lg:h-[500px] relative rounded-2xl sm:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             <Image 
-              src="/airwallex-card.png" 
+              src="/airwallex-card.webp" 
               alt="Airwallex Card"
               fill sizes="(max-width: 768px) 100vw, 50vw" 
               className="object-contain object-center p-4 sm:p-8" 

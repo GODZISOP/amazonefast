@@ -42,7 +42,7 @@ const panelsData: PanelData[] = [
     titlePrimary: "Rana",
     titleEm: "Faizan",
     desc: "Professional team with clear communication and helpful support. Highly dependable services and a great experience overall.",
-    img: "/testimonial-faizan.png",
+    img: "/testimonial-faizan.webp",
     alt: "Rana Faizan - Verified Recommendation",
     meta: ["Verified Client", "5.0 Rating", "Review 03/04"],
   },
